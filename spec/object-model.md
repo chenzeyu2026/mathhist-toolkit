@@ -15,6 +15,7 @@
 **图是本体，分类是视图，观点是节点。**
 
 - 十类 62 分支是**从当代数学分支面向过去划出的区域取景轴**（本项目自建，源于内容分类方案）；它只作 `view_classes` 标签与检索入口，不承担本体结构，也不作史学分期。真正的结构是 `parent_of` / `cross_class` 边。
+- **非数学领域不并入这 62 条**：`branches.json` 另设领域轴（`domain_axis`：数学 / 物理 / 化学 / 天文 / 工程 / 计算），非数学分支挂 `BR-DOM-*` 根并写 `domain` 字段；两侧共用同一套节点与边。
 - 同一事实有多种说法时，不裁成一条边：用**平行边 + 观点节点**，让"谁在什么年代主张哪种说法"在图里可见。
 - 每条边都自带时间区间、主张者/来源、证据等级、置信度；不把属性塞进节点冒充关系。
 - 分歧不被"平均"掉：两个父类 = 两条 `parent_of` 边，各带权重；两次独立发现 = 两条 `discovered_by` 边，各带时间与文献。
@@ -54,6 +55,7 @@ ID 一旦分配永不复用；改名只改 `labels`，不改 ID。所有 ID 为 
 约束：
 
 - 分支 ID 的类码只表示**首次登记时的视图**，之后跨类不改 ID。
+- 非数学分支以 `BR-DOM-<域>` 为根（如 `BR-DOM-PHYS`），节点上写 `domain: DM-<域>`；`view_classes` 只用于数学域的十类取景，非数学分支可写空数组。
 - `TW:` 必须挂在 `TX:` 下；一个 `TX` 可有多条并行链，节点 ID 全局唯一。
 - `CLM:` 不作为独立文件存在，只存在于宿主对象的 `claims[]` 中；引用时写宿主 ID + 序号。
 - 废弃对象保留记录，`status: deprecated`，并用 `superseded_by` 指向新对象；禁止删除后重用 ID。
@@ -67,7 +69,7 @@ ID 一旦分配永不复用；改名只改 `labels`，不改 ID。所有 ID 为 
 
 | 类型 | 它回答什么 | 判定三问（全过才归此类） | 粒度 |
 |---|---|---|---|
-| 分支 `branch` | 哪个学术共同体/领域 | ① 有相对稳定的研究对象与方法？② 有可指认的从业群体或课程位置？③ 能挂到 62 视图或扩展槽？ | 领域级，一个分支下可容纳数十概念 |
+| 分支 `branch` | 哪个学术共同体/领域 | ① 有相对稳定的研究对象与方法？② 有可指认的从业群体或课程位置？③ 能挂到 62 视图、扩展槽或非数学领域根？ | 领域级，一个分支下可容纳数十概念 |
 | 概念 `concept` | 是什么、如何定义 | ① 能被定义或刻画？② 本身不主张真假？③ 可被别的对象依赖？ | 单个定义单元；"群"是一个概念，"群论"是分支 |
 | 定理 `theorem` | 在什么条件下是否成立 | ① 是可真假判定的陈述？② 有明确前提？③ 有证明状态？ | 单条命题；含引理、推论、不等式 |
 | 问题 `problem` | 谁在问什么、解没解决 | ① 是疑问/要求而非陈述？② 能指认提出者或原始表述？③ 有状态（开放/解决/重述/放弃）？ | 一个问题可派生多个子问题 |
@@ -263,7 +265,8 @@ doc:corpus/01-微积分起源.md#sec-2-2-cavalieri
 | 字段 | 必/选 | 约束 |
 |---|---|---|
 | `id` / `labels` | 必 | 见 §1、§3 |
-| `view_classes` | 必 | 数组，可多个；取值为十类视图名 + 扩展槽；**这就是"跨类"的呈现方式** |
+| `domain` | 选 | 领域轴 ID，如 `DM-PHYS`；省略时取 `branches.json` 的 `domain_axis.default`（`DM-MATH`）。非数学分支必写，对应 `view_classes` 可为空数组 |
+| `view_classes` | 必 | 数组，可多个；取值为十类视图名 + 扩展槽；**这就是"跨类"的呈现方式**；非数学分支写空数组 |
 | `parents` | 必 | 数组，0–3 项，`{id, kind, primary}`；`kind` ∈ `taxonomic` / `historical` / `institutional`；至多一个 `primary: true`；必须无环 |
 | `children` | 选 | 由工具反向生成，不手写 |
 | `cross_class` | 选 | `{view, relation, note}`；`relation` ∈ `overlaps` / `prerequisite` / `method_source` / `shared_object` |
@@ -521,7 +524,7 @@ doc:corpus/01-微积分起源.md#sec-2-2-cavalieri
 
 ### 5.2 边类型表
 
-> **由单一真源生成，勿手改。** 本表与 [`framework/edge-signatures.yaml`](framework/edge-signatures.yaml) 同步；该 YAML 是 36 类边的签名、专属属性与释义的**唯一真源**。修改边类型请改 YAML，然后在 `tools/` 目录运行 `py -3 -m graphlint generate`。手改本表视为错误。
+> **由单一真源生成，勿手改。** 本表与 [`framework/edge-signatures.yaml`](framework/edge-signatures.yaml) 同步；该 YAML 是 37 类边的签名、专属属性与释义的**唯一真源**。修改边类型请改 YAML，然后在 `tools/` 目录运行 `py -3 -m graphlint generate`。手改本表视为错误。
 
 <!-- GENERATED:edge-table BEGIN (source: framework/edge-signatures.yaml) -->
 | # | `type` | 方向 | from → to | 专属属性 | 用途 |
@@ -549,19 +552,20 @@ doc:corpus/01-微积分起源.md#sec-2-2-cavalieri
 | 21 | `corrected_by` | 失败→纠错者 | FA → PE | — | 纠正者可为多人，多条边 |
 | 22 | `contributed_to` | 人物→文本 | PE → TX / TW | `role` ∈ `author` / `editor` / `translator` / `commentator` / `compiler`（必填） | 作者、编者、译者、注家分开 |
 | 23 | `proved` | 人物→定理 | PE → TH | — | 与 claims[] 里的证明细节互补 |
-| 24 | `introduced` | 人物→对象 | PE → CO / ME / NO | — | 只写可归属的首次引入 |
-| 25 | `participates_in` | 人物→事件 | PE → EV | — | 角色写 note 或 kind |
-| 26 | `part_of` | 事件→对象 | EV → CO / TH / PR / ME / TY / FA | — | 事件归属；指向 CO/ME 时 note 必填 |
-| 27 | `witness_of` | 见证→文本 | TW → TX | — | 每条见证必须且只能挂一条 |
-| 28 | `derived_from` | 子→母 | TW → TW | — | 允许一节点多子，表达并行传承 |
-| 29 | `supports` | 证据→对象 | TX / TW → 任意对象（不含 TP） | — | 该见证或文本支撑了哪些断言/对象 |
-| 30 | `anchors` | 挂点→对象 | TP → CO / TH / PR / ME / NO | — | 教学挂点唯一的出边类型 |
-| 31 | `member_of` | 人物→机构 | PE → ORG | `role` ∈ `member` / `fellow` / `president` / `foreign-member` / `corresponding-member`（必填） | 人物在机构中的成员身份；不等于雇佣关系 |
-| 32 | `employed_by` | 人物→机构 | PE → ORG | `role` ∈ `professor` / `lecturer` / `assistant` / `privatdozent` / `director`（必填） | 人物的受雇/教职关系；与成员身份分开 |
-| 33 | `publishes_in` | 人物→期刊 | PE → JRN | `role` ∈ `principal_channel` / `contributor` / `editor`（必填） | 人物级发表渠道；不代替具体篇目的 text→journal 书目边 |
-| 34 | `published_in` | 文本→期刊 | TX → JRN | `role` ∈ `article` / `review` / `note` / `letter` / `other` | 具体文本/篇目发表于哪家期刊；与人物级 publishes_in 分开 |
-| 35 | `resembles` | 无向（字典序存一条） | TH / ME → TH / ME | `skeleton_kind` ∈ `direct` / `contradiction` / `construction` / `induction` / `descent` / `exhaustion` / `algebraic_identity` / `case_split` / `extremal` / `limit` / `other`（必填）；`similarity`（必填）；`conclusion_match`；`specificity`；`trace_refs`；`note` | 两段论证的骨架相似；非证据边，不入证据链 |
-| 36 | `exemplifies` | 例→理论 | CO / TH → TY | — | 理论的核心概念与代表结果 |
+| 24 | `proposed` | 人物→定理/理论 | PE → TH / TY | — | 提出定律/理论表述；不表示证明 |
+| 25 | `introduced` | 人物→对象 | PE → CO / ME / NO | — | 只写可归属的首次引入 |
+| 26 | `participates_in` | 人物→事件 | PE → EV | — | 角色写 note 或 kind |
+| 27 | `part_of` | 事件→对象 | EV → CO / TH / PR / ME / TY / FA | — | 事件归属；指向 CO/ME 时 note 必填 |
+| 28 | `witness_of` | 见证→文本 | TW → TX | — | 每条见证必须且只能挂一条 |
+| 29 | `derived_from` | 子→母 | TW → TW | — | 允许一节点多子，表达并行传承 |
+| 30 | `supports` | 证据→对象 | TX / TW → 任意对象（不含 TP） | — | 该见证或文本支撑了哪些断言/对象 |
+| 31 | `anchors` | 挂点→对象 | TP → CO / TH / PR / ME / NO | — | 教学挂点唯一的出边类型 |
+| 32 | `member_of` | 人物→机构 | PE → ORG | `role` ∈ `member` / `fellow` / `president` / `foreign-member` / `corresponding-member`（必填） | 人物在机构中的成员身份；不等于雇佣关系 |
+| 33 | `employed_by` | 人物→机构 | PE → ORG | `role` ∈ `professor` / `lecturer` / `assistant` / `privatdozent` / `director`（必填） | 人物的受雇/教职关系；与成员身份分开 |
+| 34 | `publishes_in` | 人物→期刊 | PE → JRN | `role` ∈ `principal_channel` / `contributor` / `editor`（必填） | 人物级发表渠道；不代替具体篇目的 text→journal 书目边 |
+| 35 | `published_in` | 文本→期刊 | TX → JRN | `role` ∈ `article` / `review` / `note` / `letter` / `other` | 具体文本/篇目发表于哪家期刊；与人物级 publishes_in 分开 |
+| 36 | `resembles` | 无向（字典序存一条） | TH / ME → TH / ME | `skeleton_kind` ∈ `direct` / `contradiction` / `construction` / `induction` / `descent` / `exhaustion` / `algebraic_identity` / `case_split` / `extremal` / `limit` / `other`（必填）；`similarity`（必填）；`conclusion_match`；`specificity`；`trace_refs`；`note` | 两段论证的骨架相似；非证据边，不入证据链 |
+| 37 | `exemplifies` | 例→理论 | CO / TH → TY | — | 理论的核心概念与代表结果 |
 <!-- GENERATED:edge-table END -->
 
 **非证据边**：`resembles` 不携带 `grade` / `attestation` / `confidence` / `time` / `claims` / `weight`，只用 `skeleton_kind`、`similarity`、可选的 `trace_refs`。它当前是 `provisional`（入图闸门 0/3），`check` 在 `samples/` 与 `pilots/` 中遇到实例直接报 `EDGE_PROVISIONAL`；状态见 [`research/proof-normalization/resembles-gate.md`](../research/proof-normalization/resembles-gate.md)。
@@ -631,7 +635,8 @@ doc:corpus/01-微积分起源.md#sec-2-2-cavalieri
 | `corrected_by` | FA | PE | 反向（PE→FA）；指向 EV（事件用 part_of） |
 | `contributed_to` | PE | TX / TW | 从 TX 出发；缺 role |
 | `proved` | PE | TH | 指向 CO/PR；反向（TH→PE） |
-| `introduced` | PE | CO / ME / NO | 指向 TH/TX；反向（对象→PE） |
+| `proposed` | PE | TH / TY | 指向 CO/NO/ME（首次引入请用 introduced）；指向 PR（提出问题请用 poses）；反向（TH/TY→PE）；把已证命题写成 proposed |
+| `introduced` | PE | CO / ME / NO | 指向 TH/TY（提出定律/理论请用 proposed）、TX；反向（对象→PE） |
 | `participates_in` | PE | EV | 反向（EV→PE） |
 | `part_of` | EV | CO / TH / PR / ME / TY / FA | 从 BR 出发；自环；成环；指向 CO/ME 时无 note |
 | `witness_of` | TW | TX | 从 TX 出发；TW→TW（那是 derived_from）；一条 TW 挂两个 TX |
@@ -780,6 +785,7 @@ PR ←FA→ TH/TY
 6. **父关系即边**：表里"父（kind）"一列的每一项都展开为一条 `parent_of` 边。两项父 = 两条边，各带 `weight`；默认首个父权重 0.6、其余均分 0.4（`branches.json` 的 `edge_projection` 固化此规则），不写 `primary` 字段也能得到确定图。
 7. **跨类即边**：`cross_class` 里的 `view` 若解析到某个分支 ID，展开为 `cross_class` 边；若只解析到十类类名，则只进 `view_classes`，不生成边。这样不会出现"指向类名的悬空边"。
 8. **父与跨类互斥**：同一对分支只能有一条 `parent_of` 或一条 `cross_class`，不允许两者并存（§5.6）。
+9. **非数学走领域轴**：物理、化学、天文、工程、计算不进这 62 条，用 `domain` 标学科归属，父子仍走 `parent_of`；把核物理塞进"应用数学"属于用取景轴冒充本体，禁止。
 
 ### 8.2 第一类 基础数学（8）
 
@@ -906,7 +912,22 @@ PR ←FA→ TH/TY
 | 随机分析 | `BR-PROB-ITOCALC` | 随机过程+实分析 | 原分类缺失；Itô 积分与随机微分方程无挂点（2026-11-25 增设，已建试点图包） |
 | 非经典逻辑 | `BR-LOG-NCLASSIC` | 数理逻辑 | 原分类缺失；直觉主义、模态、多值逻辑无挂点（2026-11-25 增设，已建试点图包） |
 
-### 8.13 受影响最重的分支（用于优先填充）
+### 8.13 领域轴（非数学，不计入 62）
+
+`branches.json` 的 `domain_axis` 与十类取景轴正交：数学域沿用 62 分支与 `view_classes`；非数学领域各设一个 `BR-DOM-*` 根节点（`status: proposed`，位于 `domain_roots`），其下子分支写 `domain: DM-*`。领域根与子分支都不计入 62，`counts` 单独统计。
+
+| 领域 | ID | 根分支 | 适用范围 |
+|---|---|---|---|
+| 数学 | `DM-MATH` | —（62 分支即其取景轴） | 数学史 |
+| 物理 | `DM-PHYS` | `BR-DOM-PHYS` | 物质结构、相互作用与运动 |
+| 化学 | `DM-CHEM` | `BR-DOM-CHEM` | 物质组成、结构与反应 |
+| 天文 | `DM-ASTR` | `BR-DOM-ASTR` | 天体、宇宙及其观测 |
+| 工程 | `DM-ENG` | `BR-DOM-ENG` | 人造装置与系统，含大科学装置 |
+| 计算 | `DM-COMP` | `BR-DOM-COMP` | 计算过程、算法实现与计算系统 |
+
+口径：领域轴只回答"这段历史属于哪个学科共同体"，不承担结构；结构仍由 `parent_of` / `cross_class` 承担。新增领域先在 `domain_axis.domains` 登记，再按 §11 增设领域根。
+
+### 8.14 受影响最重的分支（用于优先填充）
 
 - **内容四层全高**：欧氏几何、非欧几何——问题（平行公设）、失败（萨凯里/勒让德）、记号（术语与译名）、文本链（希腊—阿拉伯—拉丁—汉译）。
 - **问题+失败重**：群论、伽罗瓦理论、集合论、微积分、实分析、数值分析。
@@ -984,7 +1005,8 @@ PR ←FA→ TH/TY
 
 - 新增对象类型：必须同时更新本文件 §2、§4、§5 与 `object-model.schema.json`，并升 `schema_version`。
 - 新增边类型：**只改一处**——在 `framework/edge-signatures.yaml` 的 `edges` 列表加一条签名，然后在 `tools/` 目录运行 `py -3 -m graphlint generate`。§5.2 表、§5.6 表与 `graph.schema.json` 的 `type` 枚举/条件约束会一起重新生成；三处生成物不得手改，手改视为错误。生成后运行 `py -3 -m graphlint check-all`，确认 error 为 0。
-- 新增分支：优先挂 `proposed` 扩展槽，不直接改 62 计数；确认后再修订视图。
+- 新增分支：数学分支优先挂 `proposed` 扩展槽，不直接改 62 计数；非数学分支挂对应 `BR-DOM-*` 领域根并写 `domain`。确认后再修订视图。
+- 新增领域：在 `branches.json` 的 `domain_axis.domains` 登记领域 ID，再在 `domain_roots` 增设 `BR-DOM-*` 根；领域分支不计入 62。
 - 拆分对象：保留旧 ID 并 `status: deprecated` + `superseded_by`；禁止原地改名重用。
 - 关系新增：先在 `edge-signatures.yaml` 登记方向与约束，再生成；禁止先用 `related_to` 兜底。
 - 当前 `schema_version`：节点与图包均为 `0.2`。两者分文件（`object-model.schema.json` / `graph.schema.json`），但同步升版：加节点类型必须同时改两处；加边类型只改签名表，其余由生成器处理。

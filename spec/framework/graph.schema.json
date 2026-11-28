@@ -177,6 +177,7 @@
             "corrected_by",
             "contributed_to",
             "proved",
+            "proposed",
             "introduced",
             "participates_in",
             "part_of",
@@ -1156,6 +1157,38 @@
           "if": {
             "properties": {
               "type": {
+                "const": "proposed"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "directed": {
+                "const": true
+              },
+              "from": {
+                "pattern": "^PE:[a-z0-9][a-z0-9.-]*$"
+              },
+              "to": {
+                "anyOf": [
+                  {
+                    "pattern": "^TH:[a-z0-9][a-z0-9.-]*$"
+                  },
+                  {
+                    "pattern": "^TY:[a-z0-9][a-z0-9.-]*$"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
                 "const": "introduced"
               }
             },
@@ -1664,6 +1697,7 @@
                   "corrected_by",
                   "contributed_to",
                   "proved",
+                  "proposed",
                   "introduced",
                   "participates_in",
                   "part_of",

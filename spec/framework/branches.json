@@ -1,8 +1,20 @@
 {
   "schema_version": "0.2",
-  "view": "十类 62 分支：从当代数学分支面向过去划出的区域取景轴（本项目自建，源于内容分类方案），只作 view_classes 标签与检索入口，不承担本体结构，不作史学分期。",
-  "counts": { "total": 62, "proposed": 8 },
-  "notes": "view_classes 可多个；parents 才是结构。kind: taxonomic=分类包含, historical=历史衍生, institutional=建制派生。missing parent BR-ANA-PDE 为 proposed 扩展槽。",
+  "view": "十类 62 分支：从当代数学分支面向过去划出的区域取景轴（本项目自建，源于内容分类方案），只作 view_classes 标签与检索入口，不承担本体结构，不作史学分期。非数学领域不并入这 62 条，另走 domain_axis 领域轴。",
+  "counts": { "total": 62, "proposed": 8, "domains": 6, "domain_roots": 5 },
+  "notes": "view_classes 可多个；parents 才是结构。kind: taxonomic=分类包含, historical=历史衍生, institutional=建制派生。missing parent BR-ANA-PDE 为 proposed 扩展槽。domain 省略时取 domain_axis.default；domain_roots 不计入 62。",
+  "domain_axis": {
+    "note": "领域轴与数学十类取景轴正交：数学域沿用 62 分支与 view_classes；物理/化学/天文/工程/计算各设一个 BR-DOM-* 根，子分支写 domain 字段，view_classes 可为空数组。领域内容与数学内容共用同一套节点与边。",
+    "default": "DM-MATH",
+    "domains": [
+      { "id": "DM-MATH", "zh": "数学", "en": "mathematics" },
+      { "id": "DM-PHYS", "zh": "物理", "en": "physics" },
+      { "id": "DM-CHEM", "zh": "化学", "en": "chemistry" },
+      { "id": "DM-ASTR", "zh": "天文", "en": "astronomy" },
+      { "id": "DM-ENG", "zh": "工程", "en": "engineering" },
+      { "id": "DM-COMP", "zh": "计算", "en": "computing" }
+    ]
+  },
   "edge_projection": {
     "note": "本文件是分支目录（唯一真源），不直接存图。loader 据此生成 BR 节点与 parent_of / cross_class 边，见 spec/object-model.md §8.1。",
     "parent_of": {
@@ -87,5 +99,12 @@
     { "id": "BR-ALG-LIE", "zh": "李群与李代数", "en": "Lie groups and Lie algebras", "view_classes": ["代数与数论"], "parents": [{ "id": "BR-ALG-GRP", "kind": "historical" }, { "id": "BR-GEO-DIFF", "kind": "historical" }], "status": "proposed", "reason": "原 62 类缺失；连续变换群与无穷小代数无独立挂点，群论只剩离散群一侧" },
     { "id": "BR-PROB-ITOCALC", "zh": "随机分析", "en": "stochastic analysis", "view_classes": ["概率与统计"], "parents": [{ "id": "BR-PROB-STOCH", "kind": "historical" }, { "id": "BR-ANA-REAL", "kind": "historical" }], "status": "proposed", "reason": "原 62 类缺失；随机过程只有'过程'没有'分析'，Itô 积分与随机微分方程无挂点" },
     { "id": "BR-LOG-NCLASSIC", "zh": "非经典逻辑", "en": "non-classical logic", "view_classes": ["逻辑与基础"], "parents": [{ "id": "BR-LOG-MATH", "kind": "historical" }], "status": "proposed", "reason": "原 62 类的'数理逻辑'实际只覆盖经典一阶逻辑；直觉主义、模态、多值逻辑无挂点" }
+  ],
+  "domain_roots": [
+    { "id": "BR-DOM-PHYS", "zh": "物理", "en": "physics", "domain": "DM-PHYS", "view_classes": [], "parents": [], "status": "proposed", "scope_definition": "以物质结构、相互作用与运动为对象；借用数学方法不改变领域归属。", "affected_layers": { "problem": "high", "failure": "medium", "notation": "medium", "text": "medium" }, "reason": "非数学领域轴根节点；不计入 62" },
+    { "id": "BR-DOM-CHEM", "zh": "化学", "en": "chemistry", "domain": "DM-CHEM", "view_classes": [], "parents": [], "status": "proposed", "scope_definition": "以物质组成、结构与反应为对象；与物理的分界按共同体而非方法划定。", "affected_layers": { "problem": "medium", "failure": "high", "notation": "high", "text": "medium" }, "reason": "非数学领域轴根节点；不计入 62" },
+    { "id": "BR-DOM-ASTR", "zh": "天文", "en": "astronomy", "domain": "DM-ASTR", "view_classes": [], "parents": [], "status": "proposed", "scope_definition": "以天体、宇宙及其观测为对象；观测方法与装置史一并归入。", "affected_layers": { "problem": "medium", "failure": "medium", "notation": "low", "text": "high" }, "reason": "非数学领域轴根节点；不计入 62" },
+    { "id": "BR-DOM-ENG", "zh": "工程", "en": "engineering", "domain": "DM-ENG", "view_classes": [], "parents": [], "status": "proposed", "scope_definition": "以人造装置与系统的设计、建造与运行史为对象，含大科学装置。", "affected_layers": { "problem": "medium", "failure": "high", "notation": "low", "text": "medium" }, "reason": "非数学领域轴根节点；不计入 62" },
+    { "id": "BR-DOM-COMP", "zh": "计算", "en": "computing", "domain": "DM-COMP", "view_classes": [], "parents": [], "status": "proposed", "scope_definition": "以计算过程、算法实现与计算系统为对象；数学域的「计算与算法」是数学内部取景，不等同本域。", "affected_layers": { "problem": "high", "failure": "medium", "notation": "medium", "text": "high" }, "reason": "非数学领域轴根节点；不计入 62" }
   ]
 }

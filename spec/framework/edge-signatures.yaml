@@ -1,6 +1,6 @@
 # 边签名与不变量：mathhist-toolkit 的唯一真源
 #
-# 本文件是 36 类边的签名、专属属性、简短释义，以及 7 类全局不变量的唯一真源。
+# 本文件是 37 类边的签名、专属属性、简短释义，以及 7 类全局不变量的唯一真源。
 # 下游三件产物由它生成或驱动，禁止手改：
 #   1. spec/framework/graph.schema.json 的边 type 枚举与条件约束（generate 子命令写入）
 #   2. spec/object-model.md §5.2 边类型表、§5.6 约束表（generate 子命令写入，带 GENERATED 标记）
@@ -340,6 +340,17 @@ edges:
     acyclic: false
     forbid: "指向 CO/PR；反向（TH→PE）"
 
+  - type: proposed
+    gloss: 提出定律/理论表述；不表示证明
+    direction: 人物→定理/理论
+    from: [person]
+    to: [theorem, theory]
+    directed: true
+    same_class: false
+    symmetric: false
+    acyclic: false
+    forbid: "指向 CO/NO/ME（首次引入请用 introduced）；指向 PR（提出问题请用 poses）；反向（TH/TY→PE）；把已证命题写成 proposed"
+
   - type: introduced
     gloss: 只写可归属的首次引入
     direction: 人物→对象
@@ -349,7 +360,7 @@ edges:
     same_class: false
     symmetric: false
     acyclic: false
-    forbid: "指向 TH/TX；反向（对象→PE）"
+    forbid: "指向 TH/TY（提出定律/理论请用 proposed）、TX；反向（对象→PE）"
 
   - type: participates_in
     gloss: 角色写 note 或 kind

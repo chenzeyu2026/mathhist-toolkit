@@ -115,6 +115,23 @@ class SignatureAcceptanceTests(unittest.TestCase):
         self.assertTrue(supports.accepts("witness", "concept"))
         self.assertFalse(supports.accepts("witness", "teaching_point"))
 
+    def test_proposed_is_person_to_theorem_or_theory(self):
+        proposed = self.sig.edges["proposed"]
+        self.assertTrue(proposed.accepts("person", "theorem"))
+        self.assertTrue(proposed.accepts("person", "theory"))
+        self.assertFalse(proposed.accepts("person", "concept"))
+        self.assertFalse(proposed.accepts("person", "problem"))
+        self.assertFalse(proposed.accepts("theorem", "person"))
+
+    def test_proposed_edge_passes_in_graph(self):
+        person = node("PE:fixture-author", "person", name_variants=["fixture"])
+        law = node("TH:fixture-law", "theorem", statement="fixture law",
+                   assumptions=[], proof_status="conjectured")
+        graph = {"nodes": [person, law],
+                 "edges": [edge("", "PE:fixture-author", "proposed", "TH:fixture-law")]}
+        result = check_graph(graph, self.sig, "fixture.json")
+        self.assertEqual(result.errors, [])
+
 
 class ConditionalNoteTests(unittest.TestCase):
     @classmethod
@@ -338,6 +355,14 @@ class CatalogProjectionTests(unittest.TestCase):
         issues = check_global_ids([("a.json", first), ("b.json", second)])
         self.assertEqual({i.code for i in issues},
                          {"NODE_ID_DUPLICATE", "EDGE_ID_DUPLICATE"})
+
+    def test_catalog_ids_include_proposed_and_domain_roots(self):
+        ids = signatures.load_branch_ids()
+        self.assertIn("BR-ANA-PDE", ids)     # proposed 扩展槽
+        self.assertIn("BR-DOM-PHYS", ids)    # 非数学领域根
+        domains = signatures.load_domains()
+        self.assertEqual(domains["DM-MATH"]["zh"], "数学")
+        self.assertIn("DM-PHYS", domains)
 
 
 class RepositoryGlobalIdTests(unittest.TestCase):

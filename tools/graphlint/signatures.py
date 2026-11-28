@@ -181,13 +181,34 @@ def load(path: Path = SIGNATURES_PATH) -> Signatures:
     )
 
 
-def load_branch_ids(path: Path = BRANCHES_PATH) -> frozenset[str]:
-    """branches.json 的分支目录 ID；图包里的 BR 节点是它的投影。"""
+def load_catalog(path: Path = BRANCHES_PATH) -> dict[str, Any]:
+    """branches.json 的原始内容；读不到时返回空字典。"""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
-        return frozenset()
-    return frozenset(b.get("id") for b in (data.get("branches") or []) if b.get("id"))
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def load_branch_ids(path: Path = BRANCHES_PATH) -> frozenset[str]:
+    """分支目录的全部合法 BR ID：62 分支 + proposed 扩展槽 + 非数学领域根。"""
+    data = load_catalog(path)
+    return frozenset(
+        entry["id"]
+        for key in ("branches", "proposed", "domain_roots")
+        for entry in (data.get(key) or [])
+        if isinstance(entry, dict) and entry.get("id")
+    )
+
+
+def load_domains(path: Path = BRANCHES_PATH) -> dict[str, dict[str, Any]]:
+    """领域轴：{domain_id: 域条目}；`domain_axis` 缺省时返回空字典。"""
+    axis = load_catalog(path).get("domain_axis") or {}
+    return {
+        entry["id"]: entry
+        for entry in (axis.get("domains") or [])
+        if isinstance(entry, dict) and entry.get("id")
+    }
 
 
 def main() -> int:  # 便于直接自检 YAML
