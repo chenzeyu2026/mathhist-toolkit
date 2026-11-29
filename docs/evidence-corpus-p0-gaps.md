@@ -81,6 +81,8 @@
 
 > 只写机构与数据库名，不写链接：链接会失效、会变权重定向，写进 manifest 之前必须先人工打开确认是同一件（§3 的"入口存在≠同一页"）。
 
+> **zbMATH / MathSciNet 的定位（2026-11-29 补）**：本表把 zbMATH（以及 MathSciNet、MR Lookup）列为**书目核对入口**，不列入证据来源。命中只用于填 `provenance.edition_statement`、卷次、页、译本与丛书号；数据库著录不等于同一版，每条仍须对原件的**版权页或目次页**核。核对前 `verification_status` 不得因"库里有记录"而升级，`source` 段（`url` / `sha256` / `bytes` / `page_map`）一律不写数据库链接或 Zbl / MR 编号。评论（review）的分级另见 `spec/evidence-tags.md` 判例 C1：默认 `S`，只有论断是"某年学界如何评价此文"时才可作 `A`。只读检索脚本见 `tools/scripts/zbmath_lookup.py`（输出候选书目，不写任何文件）。
+
 ---
 
 ## C. 必须人工核的项
