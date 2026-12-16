@@ -1,0 +1,19 @@
+relation_id,from_id,rel_type,to_id,year,note,source,evidence_grade
+E:PE:hilbert>stated>TH:hilbert-primitive-recursion-conjecture,PE:hilbert,stated,TH:hilbert-primitive-recursion-conjecture,1926,连续统问题语境中的假设；原始表述未核到（U2）,TX:hilbert-1926,S
+E:PE:ackermann>proved>TH:ackermann-not-primitive-recursive,PE:ackermann,proved,TH:ackermann-not-primitive-recursive,1928,题名、卷页与两条脚注已核；正文未通读（U1）,TX:ackermann-1928#pp.118-133,S
+E:TH:ackermann-not-primitive-recursive>refuted>TH:hilbert-primitive-recursion-conjecture,TH:ackermann-not-primitive-recursive,refuted,TH:hilbert-primitive-recursion-conjecture,1928,"反例是 φ(x,x,x)",TX:ackermann-1928,S
+E:PE:sudan>proved>TH:sudan-not-primitive-recursive,PE:sudan,proved,TH:sudan-not-primitive-recursive,1927,与阿克曼独立而同时；苏丹原文未读,TX:sudan-1927,S
+E:PE:peter>reformulated>TH:ackermann-not-primitive-recursive,PE:peter,reformulated,TH:ackermann-not-primitive-recursive,1935,"改写为二元嵌套递归 π(x,y)；结论不变",TX:peter-1935,S
+E:PE:robinson>reformulated>TH:ackermann-not-primitive-recursive,PE:robinson,reformulated,TH:ackermann-not-primitive-recursive,1948,把初始条件简化为三行定义；结论不变,TX:robinson-1948,S
+E:PE:meyer>proved>TH:loop-characterizes-primitive-recursive,PE:meyer,proved,TH:loop-characterizes-primitive-recursive,1967,与 Ritchie 并列；原文定理 7,TX:meyer-ritchie-1967#Theorem-7,A
+E:PE:ritchie>proved>TH:loop-characterizes-primitive-recursive,PE:ritchie,proved,TH:loop-characterizes-primitive-recursive,1967,与 Meyer 并列；原文定理 7,TX:meyer-ritchie-1967#Theorem-7,A
+E:PE:sundblad>proved>TH:max-depth-equals-value-minus-one,PE:sundblad,proved,TH:max-depth-equals-value-minus-one,1971,BIT 11(1)；PDF 全文,TX:sundblad-1971,A
+E:PE:grossman>proved>TH:iterative-ackermann-linear-space,PE:grossman,proved,TH:iterative-ackermann-linear-space,1988,与 Zeitman 并列,TX:grossman-zeitman-1988,A
+E:PE:zeitman>proved>TH:iterative-ackermann-linear-space,PE:zeitman,proved,TH:iterative-ackermann-linear-space,1988,与 Grossman 并列,TX:grossman-zeitman-1988,A
+E:PE:brown>influenced>PE:linden,PE:brown,influenced,PE:linden,1971,Linden 首段自述接过 Brown 1970 的想法,TX:linden-1971,A
+E:PE:brown>influenced>PE:breidbart,PE:brown,influenced,PE:breidbart,1979,Breidbart 沿用 Brown 的评级定义,TX:breidbart-1979,A
+E:PE:breidbart>proved>TH:ackermann-rating-apl-four,PE:breidbart,proved,TH:ackermann-rating-apl-four,1979,PDF 全文,TX:breidbart-1979,A
+E:PE:breidbart>proved>TH:apl-execute-unbounded,PE:breidbart,proved,TH:apl-execute-unbounded,1979,与上条同文,TX:breidbart-1979,A
+E:PE:linden>stated>TH:apl-execute-unbounded,PE:linden,stated,TH:apl-execute-unbounded,1971,主张支持 execute 则评级为无穷；卷页两说未解（U11）,TX:linden-1971,A
+E:TH:apl-execute-unbounded>depends_on>TH:ackermann-rating-apl-four,TH:apl-execute-unbounded,depends_on,TH:ackermann-rating-apl-four,1979,同一评级标尺；加 execute 后由 4 变无穷,TX:breidbart-1979,A
+E:PE:kleene>reported>TH:hilbert-primitive-recursion-conjecture,PE:kleene,reported,TH:hilbert-primitive-recursion-conjecture,1952,《元数学导论》转述为希尔伯特 1926 年的猜想；页码未核（U8）,TX:kleene-1952,S
