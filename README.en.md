@@ -102,15 +102,17 @@ prose ──〔A/S/U/F tags〕──> mathlint
 
 | Item | Value |
 |---|---:|
-| Node types | 14 |
-| Edge types | 31 |
+| Node types | 16 |
+| Edge types | 37 |
 | Global invariants | 7 |
 | Branches | 62 (including proposed extension slots) |
 | Graph bundles | 10 (2 samples + 8 pilots) |
 | `graphlint check-all` | **0 errors / 60 warnings** (60 existing missing node fields) |
 | `graphlint check-all --strict` | 60 errors / 0 warnings (existing gaps promoted) |
 | Unit tests | 102, all passing (`mathlint` 77 + `graphlint` 25) |
-| Tracked files | 135 |
+| Tracked files | 170 |
+| Remote | `origin` → github.com/chenzeyu2026/mathhist-toolkit.git |
+| Zenodo DOI | [10.5281/zenodo.24455228](https://doi.org/10.5281/zenodo.24455228) |
 
 The 60 warnings are in `pilots/calculus` (52), `pilots/group-theory` (7) and `samples/group-theory` (1): historical missing fields such as `chains` and `occurrences`, not introduced by the latest change; the newly added `pilots/pde`, `pilots/variational-calculus`, `pilots/dynamical-systems`, `pilots/lie-groups`, `pilots/stochastic-analysis` and `pilots/non-classical-logic` all report 0 errors / 0 warnings. Cross-bundle IDs are now scoped: non-branch entities in the `group-theory` sample carry a `.sample` suffix, and `PE:cauchy` / `PE:klein` in the group-theory pilot carry `.group-theory`; `BR-*` nodes and `parent_of` / `cross_class` edges are catalog projections from `branches.json` and are exempted by catalog ID.
 
@@ -129,7 +131,7 @@ The 60 warnings are in `pilots/calculus` (52), `pilots/group-theory` (7) and `sa
 
 - **The 60 node warnings are historical debt**: samples and pilots do not fill required fields such as `chains`, `occurrences`, `name_variants`. They are warnings by default and become errors under `--strict`.
 - **`graphlint` tests cover the contract, not every semantic judgment**: 17 tests cover signature endpoints, conditionally required fields, grade caps, independent time windows and `generate --check` drift; complex historical judgments still need humans.
-- **CI has never run on real GitHub**: no remote is configured. `.github/workflows/ci.yml` now covers both `mathlint` and `graphlint`, but it can only be verified after the first push.
+- **The first CI result on real GitHub has not been verified locally**: `.github/workflows/ci.yml` is pushed to the remote and covers both `mathlint` and `graphlint`, but there is no `gh` CLI on the authoring machine, so the Actions run log was not fetched and this README makes no claim that it passed.
 - **`graphlint` messages are Chinese prose for humans**: `--json` provides structured output, but there are no stable machine-readable error codes.
 - **Docs are still mainly Chinese**: the repository guide and licensing notes now have English versions (`docs/repository-guide.en.md`, `docs/licensing.en.md`); detailed ontology and edge-signature explanations remain Chinese-only.
 - **The repository directory is still `mathhist-toolkit`** while the package is `mathlint`; renaming would break path examples in the docs.
@@ -155,4 +157,4 @@ mathhist-toolkit, evidence-tagging specification and graph ontology, CC BY 4.0
 
 - `mathlint` v0.1: usable, not published to PyPI.
 - Graph ontology v0.2: structure frozen, content to be filled; the two pilots expose gaps but are not full history.
-- The repository has **no remote, has never been pushed, and has no DOI**; CI config exists but has never run on GitHub.
+- The repository is pushed to the GitHub remote `origin` (chenzeyu2026/mathhist-toolkit), first public on 2026-11-23 with commit [`eaae8c8`](https://github.com/chenzeyu2026/mathhist-toolkit/commit/eaae8c823e093f9d92023e7be01f423352bb500d); archived releases carry Zenodo DOI [10.5281/zenodo.24455228](https://doi.org/10.5281/zenodo.24455228).

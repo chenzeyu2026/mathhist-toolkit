@@ -102,15 +102,17 @@ graphlint check-all
 
 | 项 | 数值 |
 |---|---:|
-| 节点类型 | 14 |
-| 边类型 | 31 |
+| 节点类型 | 16 |
+| 边类型 | 37 |
 | 全局不变量 | 7 |
 | 分支目录 | 62（含 proposed 扩展槽） |
 | 图包 | 10（2 样例 + 8 试点） |
 | `graphlint check-all` | **0 error / 60 warning**（60 条为既有节点缺字段） |
 | `graphlint check-all --strict` | 60 error / 0 warning（历史欠账被提升） |
 | 单元测试 | 102 个，全部通过（`mathlint` 77 + `graphlint` 25） |
-| 受跟踪文件 | 135 |
+| 受跟踪文件 | 170 |
+| 远端 | `origin` → github.com/chenzeyu2026/mathhist-toolkit.git |
+| Zenodo DOI | [10.5281/zenodo.24455228](https://doi.org/10.5281/zenodo.24455228) |
 
 60 条 warning 集中在 `pilots/calculus`（52）、`pilots/group-theory`（7）与 `samples/group-theory`（1），都是 `chains`、`occurrences` 等历史缺字段，不是本轮引入；本轮新增的 `pilots/pde`、`pilots/variational-calculus`、`pilots/dynamical-systems`、`pilots/lie-groups`、`pilots/stochastic-analysis`、`pilots/non-classical-logic` 均为 0 error / 0 warning。跨图 ID 已按作用域区分：样例 `group-theory` 的非分支实体带 `.sample` 后缀，群论试点中的 `PE:cauchy`、`PE:klein` 带 `.group-theory` 后缀；`BR-*` 与 `parent_of`/`cross_class` 是 `branches.json` 的目录投影，按目录 ID 豁免判重。
 
@@ -129,7 +131,7 @@ graphlint check-all
 
 - **60 条节点 warning 是历史欠账**：样例与试点没有补齐 `chains`、`occurrences`、`name_variants` 等必填字段。默认按 warning 报告，`--strict` 下计 error。
 - **`graphlint` 的单元测试覆盖契约，不覆盖全部语义**：17 个测试覆盖签名端点、条件必填、等级上限、时间窗独立性与 `generate --check` 漂移；更复杂的史实判断仍靠人工。
-- **CI 尚未在真实 GitHub 上运行过**：仓库无远端；`.github/workflows/ci.yml` 已覆盖 `mathlint` 与 `graphlint`，但首次推送后才能验证。
+- **CI 在真实 GitHub 上的首次结果未在本机复核**：`.github/workflows/ci.yml` 已随仓库推送到远端，覆盖 `mathlint` 与 `graphlint`；本机无 `gh` CLI，未拉取 Actions 运行记录，故此处不断言通过。
 - **`graphlint` 的错误信息是给人读的中文**：适合当前阶段，未提供稳定的机器可读错误码（`--json` 已提供结构化输出）。
 - **文档仍以中文为主**：仓库指南与许可说明已有英文版（`docs/repository-guide.en.md`、`docs/licensing.en.md`），本体与边签名的细部说明仍只有中文。
 - **仓库目录名仍是 `mathhist-toolkit`**，包名是 `mathlint`；改名会影响文档中的路径示例。
@@ -155,4 +157,4 @@ mathhist-toolkit, 证据标记规范与图结构本体, CC BY 4.0
 
 - `mathlint` v0.1：可用，未发布到 PyPI。
 - 图结构本体 v0.2：结构定稿，内容待填；两个试点用来暴露缺口，不代表全量史实。
-- 仓库**无远端、未推送、未申请 DOI**；CI 配置存在但未在真实 GitHub 运行。
+- 仓库已推送到 GitHub 远端 `origin`（chenzeyu2026/mathhist-toolkit），首次公开 2026-11-23，首发 commit [`eaae8c8`](https://github.com/chenzeyu2026/mathhist-toolkit/commit/eaae8c823e093f9d92023e7be01f423352bb500d)；版本归档已获 Zenodo DOI [10.5281/zenodo.24455228](https://doi.org/10.5281/zenodo.24455228)。
