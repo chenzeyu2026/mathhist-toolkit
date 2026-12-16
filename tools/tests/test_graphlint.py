@@ -115,6 +115,23 @@ class SignatureAcceptanceTests(unittest.TestCase):
         self.assertTrue(supports.accepts("witness", "concept"))
         self.assertFalse(supports.accepts("witness", "teaching_point"))
 
+    def test_proposed_is_person_to_theorem_or_theory(self):
+        proposed = self.sig.edges["proposed"]
+        self.assertTrue(proposed.accepts("person", "theorem"))
+        self.assertTrue(proposed.accepts("person", "theory"))
+        self.assertFalse(proposed.accepts("person", "concept"))
+        self.assertFalse(proposed.accepts("person", "problem"))
+        self.assertFalse(proposed.accepts("theorem", "person"))
+
+    def test_proposed_edge_passes_in_graph(self):
+        person = node("PE:fixture-author", "person", name_variants=["fixture"])
+        law = node("TH:fixture-law", "theorem", statement="fixture law",
+                   assumptions=[], proof_status="conjectured")
+        graph = {"nodes": [person, law],
+                 "edges": [edge("", "PE:fixture-author", "proposed", "TH:fixture-law")]}
+        result = check_graph(graph, self.sig, "fixture.json")
+        self.assertEqual(result.errors, [])
+
 
 class ConditionalNoteTests(unittest.TestCase):
     @classmethod
@@ -339,6 +356,14 @@ class CatalogProjectionTests(unittest.TestCase):
         self.assertEqual({i.code for i in issues},
                          {"NODE_ID_DUPLICATE", "EDGE_ID_DUPLICATE"})
 
+    def test_catalog_ids_include_proposed_and_domain_roots(self):
+        ids = signatures.load_branch_ids()
+        self.assertIn("BR-ANA-PDE", ids)     # proposed 扩展槽
+        self.assertIn("BR-DOM-PHYS", ids)    # 非数学领域根
+        domains = signatures.load_domains()
+        self.assertEqual(domains["DM-MATH"]["zh"], "数学")
+        self.assertIn("DM-PHYS", domains)
+
 
 class RepositoryGlobalIdTests(unittest.TestCase):
     def test_all_bundles_are_globally_unique(self):
@@ -370,6 +395,83 @@ class FailureFixtureTests(unittest.TestCase):
                 graph = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
                 result = check_graph(graph, self.sig, name)
                 self.assertIn(code, [i.code for i in result.errors])
+
+
+class ResemblesAndSocialHistoryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sig = load()
+
+    def theorem(self, tag):
+        return node(f"TH:fixture-{tag}", "theorem",
+                    statement="fixture statement", assumptions=[], proof_status="proved")
+
+    def org(self, tag):
+        return node(f"ORG:fixture-{tag}", "org", org_kind="university",
+                    founded_year=1700, place="fixture")
+
+    def journal(self, tag):
+        return node(f"JRN:fixture-{tag}", "journal", journal_kind="journal",
+                    founded_year=1700, place="fixture")
+
+    def resembles(self, **extra):
+        data = {
+            "id": "E:TH:fixture-a>resembles>TH:fixture-b",
+            "from": "TH:fixture-a",
+            "to": "TH:fixture-b",
+            "type": "resembles",
+            "directed": False,
+            "skeleton_kind": "direct",
+            "similarity": 0.5,
+        }
+        data.update(extra)
+        return data
+
+    def test_resembles_is_non_evidence_and_provisional(self):
+        esig = self.sig.edges["resembles"]
+        self.assertFalse(esig.evidence)
+        self.assertTrue(esig.provisional)
+        self.assertTrue(esig.symmetric)
+        self.assertIn("N1", esig.gate)
+
+    def test_non_evidence_edge_accepts_minimal_envelope(self):
+        graph = {"nodes": [self.theorem("a"), self.theorem("b")],
+                 "edges": [self.resembles()]}
+        result = check_graph(graph, self.sig, "fixture.json")
+        self.assertNotIn("NON_EVIDENCE_FIELD", codes(result))
+        self.assertNotIn("EDGE_PROVISIONAL", codes(result))
+
+    def test_non_evidence_edge_rejects_evidence_fields(self):
+        graph = {"nodes": [self.theorem("a"), self.theorem("b")],
+                 "edges": [self.resembles(grade="F", confidence=0.5)]}
+        result = check_graph(graph, self.sig, "fixture.json")
+        self.assertIn("NON_EVIDENCE_FIELD", codes(result))
+
+    def test_resembles_blocked_inside_bundle(self):
+        graph = {"nodes": [self.theorem("a"), self.theorem("b")],
+                 "edges": [self.resembles()]}
+        result = check_graph(graph, self.sig, "spec/framework/pilots/x/graph.json")
+        self.assertIn("EDGE_PROVISIONAL", codes(result))
+
+    def test_social_history_endpoints(self):
+        self.assertTrue(self.sig.edges["member_of"].accepts("person", "org"))
+        self.assertTrue(self.sig.edges["employed_by"].accepts("person", "org"))
+        self.assertTrue(self.sig.edges["publishes_in"].accepts("person", "journal"))
+        self.assertTrue(self.sig.edges["published_in"].accepts("text", "journal"))
+        graph = {"nodes": [self.theorem("a"), self.org("academy"), self.journal("acta")],
+                 "edges": [
+                     {"id": "E:PE:fixture>member_of>ORG:fixture-academy",
+                      "from": "PE:fixture", "to": "ORG:fixture-academy",
+                      "type": "member_of", "directed": True, "role": "member",
+                      "time": {"from": 1700, "to": 1700, "precision": "year"},
+                      "source": {"locator": "fixture"}, "grade": "F",
+                      "attestation": "textbook_simplification", "confidence": 0.5},
+                 ]}
+        # 只验证 ORG/JRN 节点类型与 ID 前缀，不要求 person 节点齐全
+        result = check_graph({"nodes": [self.org("academy"), self.journal("acta")],
+                              "edges": []}, self.sig, "fixture.json")
+        self.assertNotIn("NODE_TYPE_UNKNOWN", codes(result))
+        self.assertNotIn("NODE_ID_PREFIX", codes(result))
 
 
 class MissingPyYAMLTests(unittest.TestCase):

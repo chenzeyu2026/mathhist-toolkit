@@ -1,0 +1,30 @@
+﻿graphlint 0.2.0 · edge-signatures v1 · files=1
+== error（4）==
+  [EDGE_TYPE_UNKNOWN] ..\..\probe_em_with_proposed.json :: E:PE:maxwell>proposed>TY:maxwell-electromagnetic-theory
+      位置: /edges/8
+      说明: 边类型 `proposed` 未登记
+      实际: proposed
+      期望: edge-signatures.yaml 中 36 类之一
+  [EDGE_TYPE_UNKNOWN] ..\..\probe_em_with_proposed.json :: E:PE:faraday>proposed>TH:faraday-law
+      位置: /edges/9
+      说明: 边类型 `proposed` 未登记
+      实际: proposed
+      期望: edge-signatures.yaml 中 36 类之一
+  [ISOLATED_NODE] ..\..\probe_em_with_proposed.json :: ORG:royal-institution
+      位置: /nodes/10
+      说明: 节点 ORG:royal-institution 没有任何入边或出边
+      实际: 0 条边
+      期望: 至少 1 条
+      依据: 只有分支根节点与 proposed 节点允许孤立。
+  [ISOLATED_NODE] ..\..\probe_em_with_proposed.json :: PR:electromagnetic-wave-existence
+      位置: /nodes/11
+      说明: 节点 PR:electromagnetic-wave-existence 没有任何入边或出边
+      实际: 0 条边
+      期望: 至少 1 条
+      依据: 只有分支根节点与 proposed 节点允许孤立。
+
+== warning（0）==
+
+按文件：
+  ..\..\probe_em_with_proposed.json: error 4 / warning 0
+汇总：error 4 / warning 0 · files 1 / nodes 13 / edges 10

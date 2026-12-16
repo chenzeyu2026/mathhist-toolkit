@@ -303,6 +303,26 @@ This is the precondition for the "same source graded differently in two places" 
 
 **Tool**: partial. The tool can detect a paragraph with no tag at all; it cannot check whether a tag sits on the right sentence.
 
+### Case C1: item reviews in MR / zbMATH
+
+This case has no R-number and does not enter the §5.1 criticality audit; it only answers "what grade does a database review get".
+
+**Decision**:
+- An item review (a *Mathematical Reviews* review; a zbMATH / Zentralblatt review, including the integrated JFM reviews) is **a later scholar's assessment of the reviewed work**. When a review's content is used to support what the reviewed work says, whether its mathematics is right, or what its author intended, grade `S`.
+- The only exception: when the claim is about **the review itself**, i.e. the reception-history fact "in year X a review assessed this work thus". The review is then a contemporaneous document of that assessment event and may be graded `A`; the locator must name the reviewer, the journal or database carrying the review, the year, and a checkable locator (MR number, Zbl/JFM number, or volume/pages). That `A` vouches only for "the review said this at the time", not for the truth of the review's judgement.
+- If you have only the database record and have not read the review text, grade `U` under R8 ("record seen, review text not seen") with the next step; do not grade `S` merely because the database supplies an abstract or review summary.
+- If you have only someone else's quotation of the review, downgrade under R5.
+
+**Positive**:
+`〔S｜二手研究:Wangerin, JFM review (under Riemann 1868), 01.0022.02〕` — the claim is "the work's place in the literature" (resting on the review's judgement, not on the original).
+`〔A｜原始文献:Wangerin, JFM review (under Riemann 1868), 01.0022.02〕` — the claim is "in 1868 JFM published a review signed Wangerin of Riemann's paper".
+
+**Negative**:
+`〔A｜原始文献:JFM 01.0022.02〕` — using a later review to vouch for what Riemann said in 1854.
+`〔S｜二手研究:zbMATH search-result page〕` — only the record was seen, not the review text.
+
+**Tool**: no. The tool checks tag syntax and source-type vocabulary; it cannot tell whether you cite a review or the original, nor whether the claim is reception history.
+
 ### Clause classes and criticality
 
 R1–R13 are not the same kind of thing. Listing them flatly suggests every clause decides a grade. They fall into three classes:
@@ -340,6 +360,8 @@ In the current v0.1 none of the decisive clauses is vacuous: the six measured in
 | The text in a scholarly collected edition, with its page | `A` (plus the original journal page if known) |
 | The editor's introduction to that volume | `S` |
 | A peer-reviewed monograph's reading of the 1684 paper | `S` |
+| An MR / zbMATH item review used for the reviewed work's content | `S` |
+| The review itself (claim: "in year X scholarship assessed this work thus") | `A` (name reviewer, venue, review number/page) |
 | The 2011 second edition of the same monograph | `S` (state the edition) |
 | You saw only B quoting A, not A's page | `S` + "quoted at second hand" |
 | You saw only C (popular) quoting A | `F` or `U` |

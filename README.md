@@ -5,7 +5,7 @@
 写数学史、数学思想演化时用的两件套：**证据标记规范 + 检查器**，以及**图结构本体 + 校验器**。
 
 - 文档级（v0.1，可用）：给论断挂 `A / S / U / F` 证据标记，`mathlint` 检查标记语法、来源类型与等级是否自洽。
-- 图级（v0.2，结构定稿、内容待填）：把概念、定理、问题、文本、人物、事件写成 `{nodes, edges}`，`graphlint` 校验 31 类边、7 类不变量与节点完整性。
+- 图级（v0.2，结构定稿、内容待填）：把概念、定理、问题、文本、人物、事件写成 `{nodes, edges}`，`graphlint` 校验 37 类边、7 类不变量与节点完整性。
 
 > English: [README.en.md](README.en.md)
 
@@ -64,11 +64,11 @@ graphlint check-all
 | 路径 | 是什么 | 性质 |
 |---|---|---|
 | [`spec/evidence-tags.md`](spec/evidence-tags.md) / [`.en.md`](spec/evidence-tags.en.md) | 证据标记规范：语法、判定规则、冲突处理、待议条款 | 正式规范 |
-| [`spec/object-model.md`](spec/object-model.md) | 图结构本体：14 类节点、31 类边、约束、存储与挂载 | 正式规范 |
-| [`spec/framework/edge-signatures.yaml`](spec/framework/edge-signatures.yaml) | 31 类边签名、7 类不变量、释义的**唯一真源** | 正式规范（机读） |
+| [`spec/object-model.md`](spec/object-model.md) | 图结构本体：16 类节点、37 类边、约束、存储与挂载 | 正式规范 |
+| [`spec/framework/edge-signatures.yaml`](spec/framework/edge-signatures.yaml) | 37 类边签名、7 类不变量、释义的**唯一真源** | 正式规范（机读） |
 | [`spec/framework/graph.schema.json`](spec/framework/graph.schema.json) | 图包 JSON Schema；边枚举与条件约束由上面 YAML 生成 | 生成物，勿手改 |
 | [`spec/framework/object-model.schema.json`](spec/framework/object-model.schema.json) | 单条节点记录的结构约束 | 正式规范（机读） |
-| [`spec/framework/branches.json`](spec/framework/branches.json) | 62 分支目录与扩展槽 | 正式规范（机读） |
+| [`spec/framework/branches.json`](spec/framework/branches.json) | 62 分支目录、领域轴与扩展槽 | 正式规范（机读） |
 | [`spec/framework/samples/`](spec/framework/samples) | 两个最小图包样板（群论 13 节点/15 边，非欧几何 63 节点/94 边） | 示例 |
 | [`spec/framework/pilots/`](spec/framework/pilots) | 两个完整试点（群论 51 节点/80 边，微积分 58 节点/102 边） | 试点，不是全量史实 |
 | [`tools/mathlint/`](tools/mathlint) | 文档级检查器（标准库） | 工具 |
@@ -102,15 +102,17 @@ graphlint check-all
 
 | 项 | 数值 |
 |---|---:|
-| 节点类型 | 14 |
-| 边类型 | 31 |
+| 节点类型 | 16 |
+| 边类型 | 37 |
 | 全局不变量 | 7 |
 | 分支目录 | 62（含 proposed 扩展槽） |
 | 图包 | 10（2 样例 + 8 试点） |
 | `graphlint check-all` | **0 error / 60 warning**（60 条为既有节点缺字段） |
 | `graphlint check-all --strict` | 60 error / 0 warning（历史欠账被提升） |
 | 单元测试 | 102 个，全部通过（`mathlint` 77 + `graphlint` 25） |
-| 受跟踪文件 | 135 |
+| 受跟踪文件 | 170 |
+| 远端 | `origin` → github.com/chenzeyu2026/mathhist-toolkit.git |
+| Zenodo DOI | [10.5281/zenodo.24455228](https://doi.org/10.5281/zenodo.24455228) |
 
 60 条 warning 集中在 `pilots/calculus`（52）、`pilots/group-theory`（7）与 `samples/group-theory`（1），都是 `chains`、`occurrences` 等历史缺字段，不是本轮引入；本轮新增的 `pilots/pde`、`pilots/variational-calculus`、`pilots/dynamical-systems`、`pilots/lie-groups`、`pilots/stochastic-analysis`、`pilots/non-classical-logic` 均为 0 error / 0 warning。跨图 ID 已按作用域区分：样例 `group-theory` 的非分支实体带 `.sample` 后缀，群论试点中的 `PE:cauchy`、`PE:klein` 带 `.group-theory` 后缀；`BR-*` 与 `parent_of`/`cross_class` 是 `branches.json` 的目录投影，按目录 ID 豁免判重。
 
@@ -129,7 +131,7 @@ graphlint check-all
 
 - **60 条节点 warning 是历史欠账**：样例与试点没有补齐 `chains`、`occurrences`、`name_variants` 等必填字段。默认按 warning 报告，`--strict` 下计 error。
 - **`graphlint` 的单元测试覆盖契约，不覆盖全部语义**：17 个测试覆盖签名端点、条件必填、等级上限、时间窗独立性与 `generate --check` 漂移；更复杂的史实判断仍靠人工。
-- **CI 尚未在真实 GitHub 上运行过**：仓库无远端；`.github/workflows/ci.yml` 已覆盖 `mathlint` 与 `graphlint`，但首次推送后才能验证。
+- **CI 在真实 GitHub 上的首次结果未在本机复核**：`.github/workflows/ci.yml` 已随仓库推送到远端，覆盖 `mathlint` 与 `graphlint`；本机无 `gh` CLI，未拉取 Actions 运行记录，故此处不断言通过。
 - **`graphlint` 的错误信息是给人读的中文**：适合当前阶段，未提供稳定的机器可读错误码（`--json` 已提供结构化输出）。
 - **文档仍以中文为主**：仓库指南与许可说明已有英文版（`docs/repository-guide.en.md`、`docs/licensing.en.md`），本体与边签名的细部说明仍只有中文。
 - **仓库目录名仍是 `mathhist-toolkit`**，包名是 `mathlint`；改名会影响文档中的路径示例。
@@ -155,4 +157,4 @@ mathhist-toolkit, 证据标记规范与图结构本体, CC BY 4.0
 
 - `mathlint` v0.1：可用，未发布到 PyPI。
 - 图结构本体 v0.2：结构定稿，内容待填；两个试点用来暴露缺口，不代表全量史实。
-- 仓库**无远端、未推送、未申请 DOI**；CI 配置存在但未在真实 GitHub 运行。
+- 仓库已推送到 GitHub 远端 `origin`（chenzeyu2026/mathhist-toolkit），首次公开 2026-11-23，首发 commit [`eaae8c8`](https://github.com/chenzeyu2026/mathhist-toolkit/commit/eaae8c823e093f9d92023e7be01f423352bb500d)；版本归档已获 Zenodo DOI [10.5281/zenodo.24455228](https://doi.org/10.5281/zenodo.24455228)。

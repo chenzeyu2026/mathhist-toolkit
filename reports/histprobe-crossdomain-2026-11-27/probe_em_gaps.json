@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.2",
+  "meta": {
+    "title": "跨领域探针 2 · 反面样本：电磁史里安不进去的实体",
+    "scope": "故意使用现有枚举之外的节点类型/边类型，验证校验器的反应；不是可用图包。",
+    "note": "与核物理探针 probe_gaps.json 同方法，只替换为电磁史对象。"
+  },
+  "nodes": [
+    {
+      "id": "IN:hertz-spark-gap",
+      "type": "instrument",
+      "schema_version": "0.2",
+      "labels": { "zh": "赫兹火花隙谐振器", "en": "Hertz spark-gap resonator" },
+      "status": "historical",
+      "summary": "产生与接收电磁波的火花隙装置。",
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    },
+    {
+      "id": "PH:electromagnetic-wave",
+      "type": "phenomenon",
+      "schema_version": "0.2",
+      "labels": { "zh": "电磁波", "en": "electromagnetic wave" },
+      "status": "active",
+      "summary": "赫兹实验中观测到的电磁波（含驻波）。",
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    },
+    {
+      "id": "DS:hertz-1887-wavelength-data",
+      "type": "dataset",
+      "schema_version": "0.2",
+      "labels": { "zh": "赫兹驻波波长测量数据", "en": "Hertz 1887 standing-wave measurements" },
+      "status": "historical",
+      "summary": "赫兹测得的驻波节点间距/波长数据。",
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    },
+    {
+      "id": "BR-X-ELECTROMAGNETISM",
+      "type": "branch",
+      "schema_version": "0.2",
+      "labels": { "zh": "电磁学", "en": "electromagnetism" },
+      "status": "proposed",
+      "summary": "研究电荷、电流、电场与磁场的学科。",
+      "view_classes": ["物理学"],
+      "parents": [],
+      "scope_definition": "以电磁相互作用及其规律为对象；不是数学分支。",
+      "affected_layers": { "problem": "high", "failure": "medium", "notation": "high", "text": "medium" },
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E:PE:hertz>uses_instrument>IN:hertz-spark-gap",
+      "from": "PE:hertz",
+      "to": "IN:hertz-spark-gap",
+      "type": "uses_instrument",
+      "directed": true,
+      "time": { "from": 1887, "to": 1887, "precision": "year" },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.5,
+      "note": "验证'人物/方法→装置'无登记边"
+    },
+    {
+      "id": "E:EV:hertz-1887-spark>confirms>TY:maxwell-electromagnetic-theory",
+      "from": "EV:hertz-1887-spark",
+      "to": "TY:maxwell-electromagnetic-theory",
+      "type": "confirms",
+      "directed": true,
+      "time": { "from": 1887, "to": 1887, "precision": "year" },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.6,
+      "note": "验证'实验→理论证实'无登记边"
+    },
+    {
+      "id": "E:TY:maxwell-electromagnetic-theory>predicts>PH:electromagnetic-wave",
+      "from": "TY:maxwell-electromagnetic-theory",
+      "to": "PH:electromagnetic-wave",
+      "type": "predicts",
+      "directed": true,
+      "time": { "from": 1865, "to": null, "precision": "year" },
+      "claimant": "PE:maxwell",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.6,
+      "note": "验证'理论预言现象'无登记边"
+    },
+    {
+      "id": "E:DS:hertz-1887-wavelength-data>supports>PH:electromagnetic-wave",
+      "from": "DS:hertz-1887-wavelength-data",
+      "to": "PH:electromagnetic-wave",
+      "type": "supports",
+      "directed": true,
+      "time": { "from": 1887, "to": 1887, "precision": "year" },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.5,
+      "note": "supports 已登记，但 from 只接受 witness/text；dataset 不是合法起点。"
+    },
+    {
+      "id": "E:EV:hertz-1887-spark>hosted_by>ORG:karlsruhe-polytechnic",
+      "from": "EV:hertz-1887-spark",
+      "to": "ORG:karlsruhe-polytechnic",
+      "type": "hosted_by",
+      "directed": true,
+      "time": { "from": 1887, "to": 1887, "precision": "year" },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.5,
+      "note": "验证'事件/装置→机构承办'无登记边"
+    },
+    {
+      "id": "E:BR-X-ELECTROMAGNETISM>concerns>PH:electromagnetic-wave",
+      "from": "BR-X-ELECTROMAGNETISM",
+      "to": "PH:electromagnetic-wave",
+      "type": "concerns",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown" },
+      "claimant": "cross-domain-probe-em",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.4,
+      "note": "concerns 已登记，但 to 只接受 concept/theorem/problem/theory/text；现象不能作为分支核心对象。"
+    }
+  ]
+}

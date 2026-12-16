@@ -1,0 +1,9 @@
+theorem_id,name_zh,name_en,year,proof_status,branch,statement,proposer_id,source,evidence_grade,note
+TH:hilbert-primitive-recursion-conjecture,所有可计算函数都原始递归（猜想）,All computable functions are primitive recursive (conjecture),1926,disproved,BR-LOG-REC,希尔伯特在连续统问题语境中假设可计算函数可由原始递归刻画；1928 年被阿克曼的反例否证,PE:hilbert,TX:hilbert-1926,S,原始表述未核到（U2）；教科书"猜想—推翻"叙事见 SEP 修正
+TH:ackermann-not-primitive-recursive,阿克曼函数非原始递归,Ackermann function is not primitive recursive,1928,proved,BR-LOG-REC,"φ(x,x,x) 全可计算但不是原始递归：先构造支配所有原始递归函数的函数，再作对角线论证",PE:ackermann,TX:ackermann-1928#pp.118-133,S,收稿 1927-01-20、1928-12 刊出；正文未通读（U1）
+TH:sudan-not-primitive-recursive,苏丹函数非原始递归,Sudan function is not primitive recursive,1927,proved,BR-LOG-REC,苏丹给出另一个全可计算但非原始递归的二元函数,PE:sudan,TX:sudan-1927,S,原文未读；独立发现的论证见 Calude–Marcus–Tevy 1979
+TH:loop-characterizes-primitive-recursive,LOOP 程序恰好刻画原始递归函数,LOOP programs characterize the primitive recursive functions,1967,proved,BR-CS-TCS,只用有界循环的 LOOP 程序可计算的函数类恰为原始递归函数类,PE:meyer;PE:ritchie,TX:meyer-ritchie-1967#Theorem-7,A,原文定理 7；全文未通读
+TH:max-depth-equals-value-minus-one,朴素求值最大深度等于函数值减一,Max recursion depth equals value minus one,1971,proved,BR-CS-TCS,对 F_m 的朴素递归求值；最大递归深度 = 函数值 − 1,PE:sundblad,TX:sundblad-1971,A,PDF 全文已读
+TH:iterative-ackermann-linear-space,阿克曼函数可用 O(i) 空间迭代计算,Ackermann function computable iteratively in O(i) space,1988,proved,BR-CS-TCS,"计数式迭代算法给出 O(i) 空间与 O(i·A(i,n)) 时间；递归版在 Apple IIe 上栈溢出",PE:grossman;PE:zeitman,TX:grossman-zeitman-1988,A,出版版 PDF；收稿日期未核
+TH:ackermann-rating-apl-four,传统 APL 的 Ackermann rating 恰为 4,APL without execute rates exactly 4,1979,proved,BR-CS-TCS,只含算术的单行 APL 函数类恰为 Grzegorczyk E4；Ackermann rating 为 4,PE:breidbart,TX:breidbart-1979#pp.271-273,A,PDF 全文已读
+TH:apl-execute-unbounded,支持 execute 的 APL 评级为无穷,APL with execute has unbounded Ackermann rating,1979,proved,BR-CS-TCS,加入 execute 后可写出任意层的函数；评级不再是有限值,PE:breidbart,TX:breidbart-1979,A,Linden 1971 已主张至少为 5

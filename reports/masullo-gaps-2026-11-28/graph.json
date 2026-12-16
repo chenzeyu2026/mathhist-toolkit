@@ -1,0 +1,790 @@
+{
+  "schema_version": "0.2",
+  "meta": {
+    "title": "Masullo《The Music of the Primes》三处断点的框架编码",
+    "scope": "只编码本报告讨论的三处：第13章占位符、(11.3.2.3) 的 p=2 极限、p.444 的 Schauder→Markushevich 推广。不是全稿图。",
+    "note": "长文本侧见同目录 report.md；节点里的 text_ref 指回该报告。"
+  },
+  "nodes": [
+    {
+      "id": "TX:masullo-music-of-primes",
+      "type": "text",
+      "schema_version": "0.2",
+      "labels": { "zh": "Masullo《素数的音乐》手稿", "en": "The Music of the Primes" },
+      "status": "active",
+      "summary": "940 页未定稿；2026-11-20 生成的 PDF；第13章为占位符。",
+      "title_variants": ["The Music of the Primes"],
+      "authors": ["PE:masullo"],
+      "date_composition": { "from": 2026, "to": 2026, "precision": "year" },
+      "date_first_publication": { "from": 2026, "to": 2026, "precision": "year" },
+      "language": "en",
+      "genre": "mathematical manuscript",
+      "text_type": "treatise",
+      "chains": [
+        {
+          "stemma_branch": "pdf",
+          "root_witness": "TW:masullo-music-of-primes.pdf",
+          "note": "作者上传到 math216.wordpress.com 的 PDF；PDF 元数据 creationDate 2026-11-20"
+        }
+      ],
+      "support_claims": [
+        "TH:masullo-trace-formula",
+        "TH:masullo-orbital-trace",
+        "TH:masullo-normalized-mbasis",
+        "TH:masullo-divisor"
+      ],
+      "reliability_note": "未定稿：p.522 保留 'Insert statement' 与 'Theorem ??'；不能按已完成的证明阅读。",
+      "claims": [
+        {
+          "id": "CLM:TX:masullo-music-of-primes.1",
+          "statement": "PDF 共 940 页，标题页署名 Alessandro Maria Masullo，生成日期 2026-11-20。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "title page; PDF metadata creationDate D:20261120191346+01'00'"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TW:masullo-music-of-primes.pdf",
+      "type": "witness",
+      "schema_version": "0.2",
+      "labels": { "zh": "手稿 PDF（作者上传版）", "en": "manuscript PDF as uploaded" },
+      "status": "active",
+      "summary": "6,756,996 字节，940 页；SHA256 E039D3F6…97BF5。",
+      "witness_of": "TX:masullo-music-of-primes",
+      "witness_kind": "web_snapshot",
+      "extant": true,
+      "date": { "from": 2026, "to": 2026, "precision": "year" },
+      "holding": {
+        "institution": "math216.wordpress.com",
+        "shelfmark": null,
+        "url": "https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf",
+        "note": "本报告分析的是这一份 PDF；SHA256 E039D3F6CF0A4B14F03C7EDB85097752DD65C0A2FE543C76FE992BE234F97BF5"
+      },
+      "derived_from": null,
+      "completeness": "940 页完整 PDF；第13章按作者自注仍未完成",
+      "supports": [
+        "TH:masullo-trace-formula",
+        "TH:masullo-orbital-trace",
+        "TH:masullo-normalized-mbasis",
+        "TH:masullo-divisor"
+      ],
+      "claims": [
+        {
+          "id": "CLM:TW:masullo-music-of-primes.pdf.1",
+          "statement": "该 PDF 由 pdfTeX-1.40.25 生成，共 940 页，未加密。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": { "witness": "TW:masullo-music-of-primes.pdf", "locator": "PDF metadata; page_count" }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "PE:masullo",
+      "type": "person",
+      "schema_version": "0.2",
+      "labels": { "zh": "Alessandro Maria Masullo", "en": "Alessandro Maria Masullo" },
+      "status": "active",
+      "summary": "手稿作者；其余生平信息本图未核。",
+      "name_variants": ["Alessandro Maria Masullo", "A. M. Masullo", "Masullo"],
+      "roles": ["author"],
+      "claims": [
+        {
+          "id": "CLM:PE:masullo.1",
+          "statement": "手稿标题页署名 Alessandro Maria Masullo。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": { "witness": "TW:masullo-music-of-primes.pdf", "locator": "title page" }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "partial",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "PR:grh",
+      "type": "problem",
+      "schema_version": "0.2",
+      "labels": { "zh": "广义黎曼假设（Hecke L-函数）", "en": "Grand Riemann Hypothesis for Hecke L-functions" },
+      "status": "open",
+      "summary": "Hecke L-函数的非平凡零点是否都在 Re(s)=1/2 上；本手稿声称由迹公式推出。",
+      "original_formulation": {
+        "text": "黎曼 ζ 函数的非平凡零点实部为 1/2；手稿在 Hecke L-函数上使用同一陈述。",
+        "language": "de",
+        "author": "PE:riemann",
+        "year": 1859,
+        "source": { "locator": "Riemann 1859, Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse（书目；本图未建 TX 节点）" },
+        "grade": "S",
+        "attestation": "later_report"
+      },
+      "problem_kind": "other",
+      "asked_as": ["零点位置", "GRH"],
+      "related_branches": ["BR-NT-ANA"],
+      "still_open_note": "GRH 未解决。本手稿的推导依赖第13章，而第13章只有占位符；不能据此说 GRH 已被证明。",
+      "claims": [
+        {
+          "id": "CLM:PR:grh.1",
+          "statement": "GRH 在 2026 年仍是未解决问题；本报告不主张手稿证明了它。",
+          "grade": "S",
+          "attestation": "later_report",
+          "source": { "locator": "标准数论综述；本图未逐条引证" }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "partial",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TH:masullo-trace-formula",
+      "type": "theorem",
+      "schema_version": "0.2",
+      "labels": { "zh": "手稿的迹公式（定理 12.5.1.1）", "en": "Masullo trace formula (Theorem 12.5.1.1)" },
+      "status": "active",
+      "summary": "几何侧与谱侧的恒等式；手稿用它推出零点位置。",
+      "statement": "设 F 为数域，φ∈D(C_F) 且 φ(C^1_F)=0，则 (12.5.1.1)–(12.5.1.3) 的两侧相等。",
+      "assumptions": ["F 为数域", "φ∈D(C_F)", "φ(C^1_F)=0", "a=1/2", "I=[−a,a]"],
+      "proof_status": "unknown",
+      "proofs": [
+        {
+          "by": "PE:masullo",
+          "year": 2026,
+          "text": "TX:masullo-music-of-primes",
+          "locator": "pp.519–520, Theorem 12.5.1.1 and its proof",
+          "grade": "A"
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM:TH:masullo-trace-formula.1",
+          "statement": "第12章的证明把几何侧壳层质量的计算交给 Theorem 11.3.2.1。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.520, proof of Theorem 12.5.1.1: 'by Theorem 11.3.2.1, each ∫ k_p = 0'"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "partial",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TH:masullo-divisor",
+      "type": "theorem",
+      "schema_version": "0.2",
+      "labels": { "zh": "L-函数的除子（定理 13.3.1.2）", "en": "Divisor of L(s,χ) (Theorem 13.3.1.2)" },
+      "status": "active",
+      "summary": "第13章声称的主定理；原文没有给出陈述，只留 'Insert statement'。",
+      "statement": "（原文未陈述；标题为 'Divisor of L(s, χ)'，正文只写 'Insert statement'，并引用不存在的 'Theorem ??'。）",
+      "assumptions": ["F 为数域", "第13章的显式公式与全纯族设置（均未写出）"],
+      "proof_status": "unknown",
+      "proofs": [],
+      "dependencies": { "theorems": ["TH:masullo-trace-formula"], "concepts": [] },
+      "resolves": ["PR:grh"],
+      "claims": [
+        {
+          "id": "CLM:TH:masullo-divisor.1",
+          "statement": "Theorem 13.3.1.2 没有陈述；p.522 的正文是 'Upon combining Theorem 13.3.1.1 and Theorem ??'，脚注为 'Insert statement' 与 'State and prove the Main Theorems'。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.522, Theorem 13.3.1.2 and footnotes 1–3"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TH:masullo-orbital-trace",
+      "type": "theorem",
+      "schema_version": "0.2",
+      "labels": { "zh": "轨道迹（定理 11.3.2.1）", "en": "Orbital traces (Theorem 11.3.2.1)" },
+      "status": "active",
+      "summary": "壳层核的迹等于 log(q_v)/μ_v(O^×) Σ_k φ(π_v^k)；证明中的极限在 p=2 处为 0。",
+      "statement": "在定理 11.3.2.1 的假设下，(11.3.2.1) 的左端等于 log(q_v)/μ_v(O^×_{F_v}) Σ_{k∈Z} φ(π_v^k)。",
+      "assumptions": [
+        "F 为数域",
+        "χ 为连续特征",
+        "φ∈D(C_F)",
+        "S 包含阿基米德位、分歧位与 χ 的分歧位",
+        "Pic(O_{F,S})=1",
+        "a=1/2, s>1, I=[−α,α]",
+        "φ 支撑在 C_{>1} 上"
+      ],
+      "proof_status": "invalid",
+      "proofs": [
+        {
+          "by": "PE:masullo",
+          "year": 2026,
+          "text": "TX:masullo-music-of-primes",
+          "locator": "pp.495–496, proof of Theorem 11.3.2.1, especially (11.3.2.3)",
+          "grade": "A"
+        }
+      ],
+      "counterexamples": [
+        {
+          "description": "取 F=Q, v=2, φ=1_{(1,3)}。右端为 log 2/μ_2(O^×) ≠ 0；而 (11.3.2.3) 的截断在 p=2 壳层上恒为 0（α_{k1}=0, k1≥1），故其极限为 0，不等于右端。",
+          "by": "本报告（2026-11-28）",
+          "year": 2026,
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.493, definition of α_k; pp.495–496, (11.3.2.3)"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM:TH:masullo-orbital-trace.1",
+          "statement": "定理的证明在 (11.3.2.3) 处把 α_{k1} 乘在第二个变量上，并断言其极限给出全局指示函数。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "pp.495–496"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TH:masullo-normalized-mbasis",
+      "type": "theorem",
+      "schema_version": "0.2",
+      "labels": { "zh": "谱 Markushevich 基的归一化（推论 10.2.1.4）", "en": "Normalized spectral Markushevich basis (Corollary 10.2.1.4)" },
+      "status": "active",
+      "summary": "由 W^{-s,2} 中的环带估计推出谱 M-基是归一化的；这一步把 Schauder 基的性质移到了 M-基上。",
+      "statement": "谱函数 η_{χ,t,m} 的任意枚举都是正交补上的归一化 Markushevich 基。",
+      "assumptions": ["E 为 Banach 空间", "{(x_m,f_m)} 为 Markushevich 基", "{x_m} 有界", "{x_m} 严格离开 0"],
+      "proof_status": "invalid",
+      "proofs": [
+        {
+          "by": "PE:masullo",
+          "year": 2026,
+          "text": "TX:masullo-music-of-primes",
+          "locator": "p.444, Terminology 10.2.1.2 and Corollary 10.2.1.4",
+          "grade": "A"
+        }
+      ],
+      "counterexamples": [
+        {
+          "description": "对 M-基，{x_m} 离开 0 只给出 ||f_m|| ≥ 1/||x_m|| 的下界，不给出上界；Schauder 基的证明用部分和投影的一致有界性，而原文 Remark 10.2.1.5 明确说这些投影不强收敛到恒等。",
+          "by": "本报告（2026-11-28）",
+          "year": 2026,
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.444, Terminology 10.2.1.2; p.444, Remark 10.2.1.5"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "id": "CLM:TH:masullo-normalized-mbasis.1",
+          "statement": "Terminology 10.2.1.2 把 regular 定义为 {x_m} 严格离开 0，并紧接着写 'In particular, {f_m} is bounded'。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.444, Terminology 10.2.1.2, items (1)–(3)"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "ME:masullo-mbasis-trace",
+      "type": "method",
+      "schema_version": "0.2",
+      "labels": { "zh": "用 M-基计算核的迹", "en": "computing traces on a Markushevich basis" },
+      "status": "active",
+      "summary": "把核写成有限秩算子极限，在 M-基上取迹，再用 Poisson 求和。",
+      "kind": "proof_method",
+      "input": "H^s_{F,a} 上的核算子 A(φ)；一组谱 Markushevich 基 {η,ψ}",
+      "output": "A(φ) 的迹，写成零点上的和",
+      "correctness_basis": [],
+      "first_use": {
+        "by": "PE:masullo",
+        "year": 2026,
+        "text": "TX:masullo-music-of-primes",
+        "locator": "pp.444–448; p.487",
+        "grade": "A"
+      },
+      "applies_to": ["TH:masullo-orbital-trace"],
+      "claims": [
+        {
+          "id": "CLM:ME:masullo-mbasis-trace.1",
+          "statement": "该方法把 M-基当作可用的基投影系统；原文在 Remark 10.2.1.5 中用 Q_{χ,N} 替代基投影。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.444, Remark 10.2.1.5"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "partial",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "FA:masullo-alpha-limit",
+      "type": "failure",
+      "schema_version": "0.2",
+      "labels": { "zh": "(11.3.2.3) 在 p=2 处的极限崩塌", "en": "the p=2 collapse of (11.3.2.3)" },
+      "status": "disputed",
+      "summary": "截断 α_{k1} 在 p=2 壳层上恒为 0，极限为 0 而不是所需的 log 2。",
+      "failure_kind": "false_proof",
+      "target": "TH:masullo-orbital-trace",
+      "flawed_step": "(11.3.2.3) 把 α_{k1} 乘在与壳层相同的变量上。α_k 随 k 递减；p=2 壳层上的点对 2 非单位，故对一切 k1≥1 有 α_{k1}=0。极限是 0，不是核的迹。",
+      "why_accepted": "行文读起来像递增穷举（α_{k1}→1），且 p=2 项被归入 S-局部迹；α_k 的方向与逐点极限没有核对。",
+      "acceptance_evidence": ["TX:masullo-music-of-primes", "TW:masullo-music-of-primes.pdf"],
+      "current_status": "still_unresolved",
+      "residue": "p=2 正是有限多个例外位之一；把它消掉，迹公式就丢了 2-进项。",
+      "claims": [
+        {
+          "id": "CLM:FA:masullo-alpha-limit.1",
+          "statement": "按 p.493 的定义，α_k=1_{GL1(A_F)_{P_k}}，P_k 为前 k 个有理素数的原像；α_k 随 k 递减。p=2 壳层是 α_0−α_1 的支撑，故 α_{k1}=0（k1≥1）。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.493, definition of P_k and α_k; p.495, (11.3.2.3)"
+          },
+          "note": "由原文定义直接推出；不是原文的断言。"
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "FA:masullo-mbasis-transfer",
+      "type": "failure",
+      "schema_version": "0.2",
+      "labels": { "zh": "Schauder 基性质向 M-基的误移植", "en": "Schauder-basis property transferred to M-bases" },
+      "status": "disputed",
+      "summary": "由 {x_m} 离开 0 推出 {f_m} 有界；这一步只在 Schauder 基（投影一致有界）下成立。",
+      "failure_kind": "false_proof",
+      "target": "TH:masullo-normalized-mbasis",
+      "flawed_step": "Terminology 10.2.1.2 把 regular 定义为 {x_m} 严格离开 0，并断言 'In particular, {f_m} is bounded'。M-基没有部分和投影的一致有界性，故该蕴含不成立。",
+      "why_accepted": "定义照搬 Schauder 基的 bounded/regular/normalized 三件套；'normalized' 一词让人以为双基也自动有界。原文注意到投影不强收敛，却没有撤回对偶有界性。",
+      "acceptance_evidence": ["TX:masullo-music-of-primes", "TW:masullo-music-of-primes.pdf"],
+      "current_status": "still_unresolved",
+      "residue": "推论 10.2.1.4、10.2.2.3、11.2.0.x 及核性/迹估计都继承了 'normalized' 标签；若标签不成立，Schatten 收敛与迹计算需要另给论证（Q_{χ,N} 可能是替代，但不是原文的证明）。",
+      "claims": [
+        {
+          "id": "CLM:FA:masullo-mbasis-transfer.1",
+          "statement": "p.444 的 Remark 10.2.1.5 明确说 {x_m} 不是 Schauder 基，基投影不强收敛到恒等；这与同一页 'In particular, {f_m} is bounded' 所依赖的论证相冲突。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.444, Terminology 10.2.1.2 and Remark 10.2.1.5"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "ST:masullo-grh-claim",
+      "type": "statement",
+      "schema_version": "0.2",
+      "labels": { "zh": "作者声称迹公式推出 GRH", "en": "author's claim that the trace formula yields GRH" },
+      "status": "contested",
+      "summary": "手稿导言声称由迹公式推出 Hecke L-函数的零点位置。",
+      "claim_text": "迹公式推出 Hecke L-函数的 GRH（零点都在 Re(s)=1/2）。",
+      "claimant": "PE:masullo",
+      "claimed_at": { "from": 2026, "to": 2026, "precision": "year" },
+      "claimed_in": ["TX:masullo-music-of-primes"],
+      "about": ["PR:grh"],
+      "stance": "asserts",
+      "text_ref": "doc:reports/masullo-gaps-2026-11-28/report.md#gap-1",
+      "claims": [
+        {
+          "id": "CLM:ST:masullo-grh-claim.1",
+          "statement": "导言 pp.29–30 说：由迹公式得到 L'_f/L_f 在 C_{>0}−{1/2} 全纯，从而 L 在 Re(s)>1/2 无零点，再由函数方程得到 Re(s)<1/2。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "pp.29–30, §1.4.5"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "ST:masullo-alpha-limit",
+      "type": "statement",
+      "schema_version": "0.2",
+      "labels": { "zh": "作者断言 α_{k1} 的极限", "en": "author's assertion about the limit of α_{k1}" },
+      "status": "contested",
+      "summary": "断言 α_{k1} 的极限是 GL1(A_{F,S'})×Π O^× 的指示函数，从而 (11.3.2.3) 等于核的迹。",
+      "claim_text": "当 k1→∞ 时，α_{k1} 的极限是 GL1(A_{F,S'})×Π_{v∉S'} O^× 的指示函数，故 (11.3.2.3) 等于核的迹。",
+      "claimant": "PE:masullo",
+      "claimed_at": { "from": 2026, "to": 2026, "precision": "year" },
+      "claimed_in": ["TX:masullo-music-of-primes"],
+      "about": ["TH:masullo-orbital-trace"],
+      "stance": "asserts",
+      "text_ref": "doc:reports/masullo-gaps-2026-11-28/report.md#gap-2",
+      "claims": [
+        {
+          "id": "CLM:ST:masullo-alpha-limit.1",
+          "statement": "原文 p.496 写：'the indicator function of GL1(A_{F,S′}) × Π_{v∉S′} O^× is the limit of the α_{k1}'。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.496, lines 3091–3092"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "ST:masullo-mbasis-normalized",
+      "type": "statement",
+      "schema_version": "0.2",
+      "labels": { "zh": "作者断言 M-基可归一化", "en": "author's assertion that the M-basis is normalized" },
+      "status": "contested",
+      "summary": "断言 bounded + regular 的 M-基就是 normalized，且对偶序列有界。",
+      "claim_text": "若 M-基 {x_m,f_m} 的 {x_m} 有界且严格离开 0，则它是 normalized；特别地 {f_m} 有界。",
+      "claimant": "PE:masullo",
+      "claimed_at": { "from": 2026, "to": 2026, "precision": "year" },
+      "claimed_in": ["TX:masullo-music-of-primes"],
+      "about": ["TH:masullo-normalized-mbasis"],
+      "stance": "asserts",
+      "text_ref": "doc:reports/masullo-gaps-2026-11-28/report.md#gap-3",
+      "claims": [
+        {
+          "id": "CLM:ST:masullo-mbasis-normalized.1",
+          "statement": "原文 p.444 在 regular 的定义后紧接着写 'In particular, {f_m} ⊂ E′_β is bounded'。",
+          "grade": "A",
+          "attestation": "direct",
+          "source": {
+            "text": "TX:masullo-music-of-primes",
+            "witness": "TW:masullo-music-of-primes.pdf",
+            "locator": "p.444, Terminology 10.2.1.2"
+          }
+        }
+      ],
+      "provenance": {
+        "created_by": "report-2026-11-28",
+        "created_at": "2026-11-28",
+        "sources_checked": "full",
+        "review": "none",
+        "schema_version": "0.2"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E:PE:masullo>contributed_to>TX:masullo-music-of-primes",
+      "from": "PE:masullo",
+      "to": "TX:masullo-music-of-primes",
+      "type": "contributed_to",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year", "basis": "PDF creationDate 2026-11-20" },
+      "source": { "witness": "TW:masullo-music-of-primes.pdf", "locator": "title page" },
+      "claimant": "PE:masullo",
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "role": "author",
+      "note": "标题页署名。"
+    },
+    {
+      "id": "E:TW:masullo-music-of-primes.pdf>witness_of>TX:masullo-music-of-primes",
+      "from": "TW:masullo-music-of-primes.pdf",
+      "to": "TX:masullo-music-of-primes",
+      "type": "witness_of",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "witness": "TW:masullo-music-of-primes.pdf", "locator": "PDF metadata" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": "本报告实际读取的见证。"
+    },
+    {
+      "id": "E:TX:masullo-music-of-primes>supports>TH:masullo-trace-formula",
+      "from": "TX:masullo-music-of-primes",
+      "to": "TH:masullo-trace-formula",
+      "type": "supports",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "文本支撑定理的陈述，不支撑其正确性" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "pp.519–520" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": "只表示原文陈述了该定理。"
+    },
+    {
+      "id": "E:TX:masullo-music-of-primes>supports>TH:masullo-orbital-trace",
+      "from": "TX:masullo-music-of-primes",
+      "to": "TH:masullo-orbital-trace",
+      "type": "supports",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "文本支撑定理的陈述，不支撑其正确性" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "pp.495–496" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": "只表示原文陈述了该定理。"
+    },
+    {
+      "id": "E:TX:masullo-music-of-primes>supports>TH:masullo-normalized-mbasis",
+      "from": "TX:masullo-music-of-primes",
+      "to": "TH:masullo-normalized-mbasis",
+      "type": "supports",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "文本支撑定理的陈述，不支撑其正确性" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "p.444" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": "只表示原文陈述了该推论。"
+    },
+    {
+      "id": "E:TH:masullo-divisor>depends_on>TH:masullo-trace-formula",
+      "from": "TH:masullo-divisor",
+      "to": "TH:masullo-trace-formula",
+      "type": "depends_on",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "逻辑依赖" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "p.522, 'Upon combining Theorem 13.3.1.1 and Theorem ??'" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.95,
+      "note": "第13章的主定理以第12章迹公式为前提。"
+    },
+    {
+      "id": "E:TH:masullo-divisor>resolves>PR:grh",
+      "from": "TH:masullo-divisor",
+      "to": "PR:grh",
+      "type": "resolves",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "作者意图" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "p.522; pp.29–30" },
+      "grade": "U",
+      "attestation": "unknown",
+      "confidence": 0.3,
+      "note": "作者声称由第13章推出 GRH；定理未陈述、未证明，故只是意图，不是已建立的解决。"
+    },
+    {
+      "id": "E:TH:masullo-orbital-trace>uses_method>ME:masullo-mbasis-trace",
+      "from": "TH:masullo-orbital-trace",
+      "to": "ME:masullo-mbasis-trace",
+      "type": "uses_method",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "证明方法" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "pp.495–496" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.9,
+      "note": "定理的证明用 M-基把核写成有限秩极限。"
+    },
+    {
+      "id": "E:ME:masullo-mbasis-trace>depends_on>TH:masullo-normalized-mbasis",
+      "from": "ME:masullo-mbasis-trace",
+      "to": "TH:masullo-normalized-mbasis",
+      "type": "depends_on",
+      "directed": true,
+      "time": { "from": null, "to": null, "precision": "unknown", "basis": "方法的正确性依据" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "pp.444; 447; 487" },
+      "grade": "S",
+      "attestation": "later_report",
+      "confidence": 0.7,
+      "note": "原文没有把依赖写成一条引理；本边是本报告的重构。若 Q_{χ,N} 替代足以绕过对偶有界性，此依赖可减弱。"
+    },
+    {
+      "id": "E:FA:masullo-alpha-limit>targets>TH:masullo-orbital-trace",
+      "from": "FA:masullo-alpha-limit",
+      "to": "TH:masullo-orbital-trace",
+      "type": "targets",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "pp.495–496" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.95,
+      "note": "失败发生在该定理的证明步骤。"
+    },
+    {
+      "id": "E:FA:masullo-mbasis-transfer>targets>TH:masullo-normalized-mbasis",
+      "from": "FA:masullo-mbasis-transfer",
+      "to": "TH:masullo-normalized-mbasis",
+      "type": "targets",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "p.444" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.95,
+      "note": "失败发生在该推论的定义/证明步骤。"
+    },
+    {
+      "id": "E:ST:masullo-grh-claim>about>PR:grh",
+      "from": "ST:masullo-grh-claim",
+      "to": "PR:grh",
+      "type": "about",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "pp.29–30" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": ""
+    },
+    {
+      "id": "E:ST:masullo-grh-claim>claimed_in>TX:masullo-music-of-primes",
+      "from": "ST:masullo-grh-claim",
+      "to": "TX:masullo-music-of-primes",
+      "type": "claimed_in",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "locator": "pp.29–30" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": ""
+    },
+    {
+      "id": "E:ST:masullo-alpha-limit>about>TH:masullo-orbital-trace",
+      "from": "ST:masullo-alpha-limit",
+      "to": "TH:masullo-orbital-trace",
+      "type": "about",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "p.496" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": ""
+    },
+    {
+      "id": "E:ST:masullo-alpha-limit>claimed_in>TX:masullo-music-of-primes",
+      "from": "ST:masullo-alpha-limit",
+      "to": "TX:masullo-music-of-primes",
+      "type": "claimed_in",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "locator": "p.496" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": ""
+    },
+    {
+      "id": "E:ST:masullo-mbasis-normalized>about>TH:masullo-normalized-mbasis",
+      "from": "ST:masullo-mbasis-normalized",
+      "to": "TH:masullo-normalized-mbasis",
+      "type": "about",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "witness": "TW:masullo-music-of-primes.pdf", "locator": "p.444" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": ""
+    },
+    {
+      "id": "E:ST:masullo-mbasis-normalized>claimed_in>TX:masullo-music-of-primes",
+      "from": "ST:masullo-mbasis-normalized",
+      "to": "TX:masullo-music-of-primes",
+      "type": "claimed_in",
+      "directed": true,
+      "time": { "from": 2026, "to": 2026, "precision": "year" },
+      "source": { "text": "TX:masullo-music-of-primes", "locator": "p.444" },
+      "grade": "A",
+      "attestation": "direct",
+      "confidence": 0.99,
+      "note": ""
+    }
+  ]
+}

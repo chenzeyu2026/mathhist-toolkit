@@ -1,0 +1,17 @@
+person_id,name_zh,name_en,birth_year,death_year,branch,note,source,evidence_grade
+PE:hilbert,希尔伯特,David Hilbert,unknown,unknown,BR-LOG-REC,1926《论无穷》在连续统问题语境中描述该类函数并把证明归给阿克曼；问题被表述为可计算函数是否都原始递归,TX:hilbert-1926,S
+PE:ackermann,阿克曼,Wilhelm Ackermann,unknown,unknown,BR-LOG-REC,"1928《论希尔伯特实数构造》给出 φ(x,y,z) 并证明 φ(x,x,x) 非原始递归",TX:ackermann-1928#pp.118-133,S
+PE:peter,佩特,Rózsa Péter,unknown,unknown,BR-LOG-REC,"1935 把构造改写为二元嵌套递归 π(x,y)；今天教科书所称阿克曼函数多指这一形式",TX:peter-1935,S
+PE:sudan,苏丹,Gabriel Sudan,unknown,unknown,BR-LOG-REC,1927 独立而同时给出另一个非原始递归的可计算函数,TX:calude-marcus-tevy-1979,S
+PE:robinson,罗宾逊,Raphael M. Robinson,unknown,unknown,BR-LOG-REC,1948 简化初始条件；今天常见三行定义的来源,TX:robinson-1948,S
+PE:kleene,克莱尼,Stephen C. Kleene,unknown,unknown,BR-LOG-REC,1952《元数学导论》把问题表述为希尔伯特 1926 年的猜想并由阿克曼 1928 年回答,TX:kleene-1952,S
+PE:meyer,,Albert R. Meyer,unknown,unknown,BR-CS-TCS,1967 与 Ritchie 证明 LOOP 程序恰好刻画原始递归函数,TX:meyer-ritchie-1967#Theorem-7,A
+PE:ritchie,,Dennis M. Ritchie,unknown,unknown,BR-CS-TCS,1967 与 Meyer 同文；其博士论文即 LOOP 程序复杂性,TX:meyer-ritchie-1967#Theorem-7,A
+PE:brown,,J. A. Brown,unknown,unknown,BR-CS-TCS,1970 在 APL Quote-Quad 提出用阿克曼函数给编程语言评级,TX:brown-1970#pp.35-36,S
+PE:linden,,T. A. Linden,unknown,unknown,BR-CS-TCS,1971 接过 Brown 的评级想法；主张支持 execute 的 APL 评级为无穷,TX:linden-1971,A
+PE:breidbart,,Seth Breidbart,unknown,unknown,BR-CS-TCS,1979 证明不带 execute 的 APL 评级恰为 4、带 execute 为无穷,TX:breidbart-1979#pp.271-273,A
+PE:sundblad,,Yngve Sundblad,unknown,unknown,BR-CS-TCS,1971 BIT 论文：一元函数族 F_m 与调用次数；最大递归深度 = 函数值 − 1,TX:sundblad-1971,A
+PE:wichmann,,B. A. Wichmann,unknown,unknown,BR-CS-TCS,1976/1977 用六行递归过程测 40 与 60 个系统的过程调用效率,TX:wichmann-1977#pp.317-329,A
+PE:grossman,,Grossman,unknown,unknown,BR-CS-TCS,1988 与 Zeitman 给出 O(i) 空间的迭代算法,TX:grossman-zeitman-1988,A
+PE:zeitman,,Zeitman,unknown,unknown,BR-CS-TCS,1988 与 Grossman 同文；报告 Apple IIe 上递归版栈溢出,TX:grossman-zeitman-1988,A
+PE:tarjan,,Robert Tarjan,unknown,unknown,BR-CS-TCS,1975 用反阿克曼函数分析并查集复杂度（书目已核；界未核）,TX:tarjan-1975,S

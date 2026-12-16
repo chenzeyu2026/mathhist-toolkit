@@ -12,6 +12,10 @@ literature/
 reports/literature/
 *.pdf
 
+# 证据库原文：只进本地，不进仓库；manifest/书目可提交
+corpus/*/source/
+corpus/*/source/**
+
 # 二进制办公文件与临时产物
 *.docx
 ~$*
@@ -19,3 +23,6 @@ reports/literature/
 *.log
 .DS_Store
 Thumbs.db
+
+# 本地临时工作目录（A/B 对比用的仓库快照，不入库）
+_tmp_*/
