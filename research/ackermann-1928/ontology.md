@@ -1,6 +1,7 @@
 # 阿克曼函数线：v0.2 本体映射与分支判断
 
-- 依据：`spec/object-model.md`（14 类节点 / 31 类边）、`spec/evidence-tags.md`、`spec/framework/branches.json`
+- 依据：`spec/object-model.md`、`spec/evidence-tags.md`、`spec/framework/branches.json`
+- 基线：文中「14 类节点 / 31 类边」指**当时 v0.2 基线**；该规范此后已扩至 16 类节点 / 37 类边，本文的映射与缺口判断仍以当时基线为准，不随现行规范回改。
 - 史实来源：同目录 `note.md` 的 M1–M11、E1–E20、U1–U22。本文只做映射与判断，不重复证据正文。
 - 状态：案例骨架，不是校验通过的 `graph.json`。节点/边数量是示例规模，不是完整图包。
 - 口径：不就地扩表。发现缺口只登记，不新增节点类型或边类型。
