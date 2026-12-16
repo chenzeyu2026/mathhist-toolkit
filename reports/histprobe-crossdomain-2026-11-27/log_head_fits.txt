@@ -1,0 +1,26 @@
+﻿graphlint 0.2.0 · edge-signatures v1 · files=1
+== error（3）==
+  [ISOLATED_NODE] ..\..\probe_em_fits.json :: TH:faraday-law
+      位置: /nodes/6
+      说明: 节点 TH:faraday-law 没有任何入边或出边
+      实际: 0 条边
+      期望: 至少 1 条
+      依据: 只有分支根节点与 proposed 节点允许孤立。
+  [ISOLATED_NODE] ..\..\probe_em_fits.json :: ORG:royal-institution
+      位置: /nodes/10
+      说明: 节点 ORG:royal-institution 没有任何入边或出边
+      实际: 0 条边
+      期望: 至少 1 条
+      依据: 只有分支根节点与 proposed 节点允许孤立。
+  [ISOLATED_NODE] ..\..\probe_em_fits.json :: PR:electromagnetic-wave-existence
+      位置: /nodes/11
+      说明: 节点 PR:electromagnetic-wave-existence 没有任何入边或出边
+      实际: 0 条边
+      期望: 至少 1 条
+      依据: 只有分支根节点与 proposed 节点允许孤立。
+
+== warning（0）==
+
+按文件：
+  ..\..\probe_em_fits.json: error 3 / warning 0
+汇总：error 3 / warning 0 · files 1 / nodes 13 / edges 8

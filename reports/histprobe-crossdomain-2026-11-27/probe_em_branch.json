@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.2",
+  "meta": {
+    "title": "跨领域探针 2 · 分支轴最小样本",
+    "scope": "只放两个分支节点：一个仓库目录里没有的 BR-X-ELECTROMAGNETISM，一个工作区新增的 BR-DOM-PHYS；用于验证 graphlint 是否校验分支归属。",
+    "note": "无任何边；branch 与 proposed 节点豁免孤立检查，因此若零报错即可证明'分支归属不被校验'。"
+  },
+  "nodes": [
+    {
+      "id": "BR-X-ELECTROMAGNETISM",
+      "type": "branch",
+      "schema_version": "0.2",
+      "labels": { "zh": "电磁学", "en": "electromagnetism" },
+      "status": "proposed",
+      "summary": "研究电荷、电流、电场与磁场的学科。",
+      "view_classes": ["物理学"],
+      "parents": [],
+      "scope_definition": "以电磁相互作用及其规律为对象；不是数学分支。",
+      "affected_layers": { "problem": "high", "failure": "medium", "notation": "high", "text": "medium" },
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    },
+    {
+      "id": "BR-DOM-PHYS",
+      "type": "branch",
+      "schema_version": "0.2",
+      "labels": { "zh": "物理", "en": "physics" },
+      "status": "proposed",
+      "summary": "非数学领域轴：物理根节点。",
+      "view_classes": [],
+      "parents": [],
+      "scope_definition": "以物质结构、相互作用与运动为对象；借用数学方法不改变领域归属。",
+      "affected_layers": { "problem": "high", "failure": "medium", "notation": "medium", "text": "medium" },
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    }
+  ],
+  "edges": []
+}

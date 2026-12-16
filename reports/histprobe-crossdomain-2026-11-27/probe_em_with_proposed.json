@@ -1,0 +1,543 @@
+{
+  "schema_version": "0.2",
+  "meta": {
+    "title": "跨领域探针 2 · 加 proposed 边后的变体",
+    "scope": "在 probe_em_fits 基础上只加 PE→TH / PE→TY 两条 proposed 边，其余不变。",
+    "note": "HEAD 中 proposed 未登记，应报 EDGE_TYPE_UNKNOWN；工作区已登记，应放行。"
+  },
+  "nodes": [
+    {
+      "id": "PE:faraday",
+      "type": "person",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "法拉第",
+        "en": "Michael Faraday"
+      },
+      "status": "historical",
+      "summary": "1831 年发现电磁感应；以力线表征电磁作用。",
+      "name_variants": [
+        "法拉第",
+        "Faraday",
+        "M. Faraday"
+      ],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "PE:maxwell",
+      "type": "person",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "麦克斯韦",
+        "en": "James Clerk Maxwell"
+      },
+      "status": "historical",
+      "summary": "1861–65 年引入位移电流并建立电磁场方程组。",
+      "name_variants": [
+        "麦克斯韦",
+        "Maxwell",
+        "J. C. Maxwell"
+      ],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "PE:hertz",
+      "type": "person",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "赫兹",
+        "en": "Heinrich Rudolf Hertz"
+      },
+      "status": "historical",
+      "summary": "1887 年用火花隙实验产生并接收电磁波。",
+      "name_variants": [
+        "赫兹",
+        "Hertz",
+        "H. R. Hertz"
+      ],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "CO:electromagnetic-induction",
+      "type": "concept",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "电磁感应",
+        "en": "electromagnetic induction"
+      },
+      "status": "active",
+      "summary": "磁通量变化在闭合回路中产生电动势。",
+      "definition": "磁通量随时间变化时，在闭合回路中产生电动势的现象。",
+      "definition_source": {
+        "grade": "F",
+        "locator": "通行科学史与物理教材叙述（本次未核一手文献）"
+      },
+      "occurrences": [
+        {
+          "civilization": "欧洲",
+          "region": "英国",
+          "year_from": 1831,
+          "precision": "year",
+          "dating_basis": "法拉第 1831 年实验",
+          "independence": "independent"
+        }
+      ],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "CO:displacement-current",
+      "type": "concept",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "位移电流",
+        "en": "displacement current"
+      },
+      "status": "active",
+      "summary": "变化的电场等效于电流，是安培环路定理的修正项。",
+      "definition": "随时间变化的电位移通量等效于电流，作为安培环路定理的修正项进入场方程。",
+      "definition_source": {
+        "grade": "F",
+        "locator": "通行科学史与物理教材叙述（本次未核一手文献）"
+      },
+      "occurrences": [
+        {
+          "civilization": "欧洲",
+          "region": "英国",
+          "year_from": 1861,
+          "precision": "year",
+          "dating_basis": "麦克斯韦 1861–62 论文",
+          "independence": "independent"
+        }
+      ],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "NO:field-lines",
+      "type": "notation",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "力线",
+        "en": "lines of force"
+      },
+      "status": "current",
+      "summary": "法拉第用以表征电磁作用方向与分布的术语与图示。",
+      "symbol_id": "field-lines",
+      "kind": "term",
+      "denotation": [
+        {
+          "concept": "CO:electromagnetic-induction",
+          "valid_from": 1831,
+          "valid_to": null,
+          "note": "力线指称感应与场的方向分布"
+        }
+      ],
+      "first_occurrence": {
+        "text": null,
+        "witness": null,
+        "locator": "法拉第 1831 年前后提出力线概念（通行叙述，未核一手）",
+        "year": 1831,
+        "grade": "F"
+      },
+      "modern_standard": {
+        "form": "矢量场与场线图",
+        "scope": "物理学通用",
+        "note": "现代以矢量场与场线图表示；'力线'作为术语仍在用"
+      },
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TH:faraday-law",
+      "type": "theorem",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "法拉第电磁感应定律",
+        "en": "Faraday's law of induction"
+      },
+      "status": "active",
+      "summary": "电磁感应的定量表述。",
+      "statement": "闭合回路中的感应电动势等于穿过该回路磁通量的变化率的负值。",
+      "assumptions": [
+        "回路与磁通量定义明确",
+        "在准静态近似下讨论"
+      ],
+      "proof_status": "proved",
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "TY:maxwell-electromagnetic-theory",
+      "type": "theory",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "麦克斯韦电磁理论",
+        "en": "Maxwell's electromagnetic theory"
+      },
+      "status": "active",
+      "summary": "以场方程统一电、磁、光，并预言电磁波。",
+      "assumptions": [
+        "场是基本物理实体",
+        "位移电流假设",
+        "原始表述以以太为传播介质"
+      ],
+      "core_concepts": [
+        "CO:displacement-current",
+        "CO:electromagnetic-induction"
+      ],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "EV:faraday-1831-induction",
+      "type": "event",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "法拉第电磁感应实验（1831）",
+        "en": "Faraday's 1831 induction experiment"
+      },
+      "status": "historical",
+      "summary": "磁铁与线圈相对运动产生感应电流。",
+      "date": {
+        "from": 1831,
+        "to": 1831,
+        "precision": "year"
+      },
+      "place": "London",
+      "actors": [
+        "PE:faraday"
+      ],
+      "description": "磁铁与线圈相对运动，在回路中产生感应电流。",
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "EV:hertz-1887-spark",
+      "type": "event",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "赫兹电磁波实验（1887）",
+        "en": "Hertz's 1887 electromagnetic wave experiment"
+      },
+      "status": "historical",
+      "summary": "用火花隙发射并接收电磁波，测驻波波长。",
+      "date": {
+        "from": 1887,
+        "to": 1887,
+        "precision": "year"
+      },
+      "place": "Karlsruhe",
+      "actors": [
+        "PE:hertz"
+      ],
+      "description": "以火花隙发射与接收电磁波，并用驻波测量波长。",
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "ORG:royal-institution",
+      "type": "org",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "皇家研究院",
+        "en": "Royal Institution of Great Britain"
+      },
+      "status": "historical",
+      "summary": "法拉第长期任职的伦敦研究机构。",
+      "org_kind": "institute",
+      "founded_year": 1799,
+      "place": "London",
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "PR:electromagnetic-wave-existence",
+      "type": "problem",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "电磁波是否存在",
+        "en": "existence of electromagnetic waves"
+      },
+      "status": "resolved",
+      "summary": "麦克斯韦理论预言的电磁波是否真实存在；1887 年赫兹实验给出肯定回答。",
+      "original_formulation": {
+        "text": "麦克斯韦方程组预言的电磁波是否真实存在？",
+        "language": "zh",
+        "author": "James Clerk Maxwell",
+        "year": 1865,
+        "source": {
+          "locator": "Maxwell 1865, A Dynamical Theory of the Electromagnetic Field（未核一手）"
+        },
+        "grade": "F",
+        "attestation": "textbook_simplification"
+      },
+      "problem_kind": "existence",
+      "asked_as": [
+        "existence"
+      ],
+      "related_branches": [],
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    },
+    {
+      "id": "FA:luminiferous-ether",
+      "type": "failure",
+      "schema_version": "0.2",
+      "labels": {
+        "zh": "以太说",
+        "en": "luminiferous ether"
+      },
+      "status": "superseded",
+      "summary": "作为光与电磁波传播介质的以太假说。",
+      "failure_kind": "superseded_theory",
+      "target": "TY:maxwell-electromagnetic-theory",
+      "why_accepted": "能解释光与电磁波的传播，且与当时波动光学与实验一致。",
+      "current_status": "被狭义相对论取代；以太漂移未被探测到。",
+      "claims": [],
+      "provenance": {
+        "created_by": "cross-domain-probe-em",
+        "created_at": "2026-11-27",
+        "sources_checked": "none",
+        "schema_version": "0.2"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E:PE:faraday>participates_in>EV:faraday-1831-induction",
+      "from": "PE:faraday",
+      "to": "EV:faraday-1831-induction",
+      "type": "participates_in",
+      "directed": true,
+      "time": {
+        "from": 1831,
+        "to": 1831,
+        "precision": "year"
+      },
+      "claimant": "PE:faraday",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.8,
+      "note": "角色=实验者"
+    },
+    {
+      "id": "E:EV:faraday-1831-induction>part_of>CO:electromagnetic-induction",
+      "from": "EV:faraday-1831-induction",
+      "to": "CO:electromagnetic-induction",
+      "type": "part_of",
+      "directed": true,
+      "time": {
+        "from": 1831,
+        "to": 1831,
+        "precision": "year",
+        "basis": "实验年份"
+      },
+      "claimant": "PE:faraday",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.7,
+      "note": "实验支撑'电磁感应'；现有边集无'实验→现象/概念'专属边，part_of + note 是唯一写法。"
+    },
+    {
+      "id": "E:PE:faraday>introduced>NO:field-lines",
+      "from": "PE:faraday",
+      "to": "NO:field-lines",
+      "type": "introduced",
+      "directed": true,
+      "time": {
+        "from": 1831,
+        "to": null,
+        "precision": "year"
+      },
+      "claimant": "PE:faraday",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.6,
+      "note": "力线作为表征手段的系统使用；一手年份未核"
+    },
+    {
+      "id": "E:NO:field-lines>denotes>CO:electromagnetic-induction",
+      "from": "NO:field-lines",
+      "to": "CO:electromagnetic-induction",
+      "type": "denotes",
+      "directed": true,
+      "time": {
+        "from": 1831,
+        "to": null,
+        "precision": "year",
+        "basis": "法拉第力线提出期"
+      },
+      "claimant": "PE:faraday",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.6,
+      "note": "力线指称感应与场的方向分布"
+    },
+    {
+      "id": "E:PE:maxwell>introduced>CO:displacement-current",
+      "from": "PE:maxwell",
+      "to": "CO:displacement-current",
+      "type": "introduced",
+      "directed": true,
+      "time": {
+        "from": 1861,
+        "to": 1865,
+        "precision": "year"
+      },
+      "claimant": "PE:maxwell",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.8,
+      "note": "1861–62 论文引入位移电流，1865 论文给出方程组成熟表述"
+    },
+    {
+      "id": "E:CO:displacement-current>exemplifies>TY:maxwell-electromagnetic-theory",
+      "from": "CO:displacement-current",
+      "to": "TY:maxwell-electromagnetic-theory",
+      "type": "exemplifies",
+      "directed": true,
+      "time": {
+        "from": 1861,
+        "to": null,
+        "precision": "year"
+      },
+      "claimant": "PE:maxwell",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.7,
+      "note": "位移电流是理论的核心概念之一"
+    },
+    {
+      "id": "E:PE:hertz>participates_in>EV:hertz-1887-spark",
+      "from": "PE:hertz",
+      "to": "EV:hertz-1887-spark",
+      "type": "participates_in",
+      "directed": true,
+      "time": {
+        "from": 1887,
+        "to": 1887,
+        "precision": "year"
+      },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.8,
+      "note": "角色=实验者"
+    },
+    {
+      "id": "E:FA:luminiferous-ether>targets>TY:maxwell-electromagnetic-theory",
+      "from": "FA:luminiferous-ether",
+      "to": "TY:maxwell-electromagnetic-theory",
+      "type": "targets",
+      "directed": true,
+      "time": {
+        "from": 1865,
+        "to": 1905,
+        "precision": "year"
+      },
+      "claimant": "PE:maxwell",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.5,
+      "note": "以太说曾作为麦克斯韦理论的传播介质解释；targets 指向其依附的理论，语义为借用（失败路线指向被解释/被取代对象）。"
+    },
+    {
+      "id": "E:PE:maxwell>proposed>TY:maxwell-electromagnetic-theory",
+      "from": "PE:maxwell",
+      "to": "TY:maxwell-electromagnetic-theory",
+      "type": "proposed",
+      "directed": true,
+      "time": {
+        "from": 1865,
+        "to": 1865,
+        "precision": "year"
+      },
+      "claimant": "PE:maxwell",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.8,
+      "note": "1865 年论文给出成熟表述"
+    },
+    {
+      "id": "E:PE:faraday>proposed>TH:faraday-law",
+      "from": "PE:faraday",
+      "to": "TH:faraday-law",
+      "type": "proposed",
+      "directed": true,
+      "time": {
+        "from": 1831,
+        "to": null,
+        "precision": "year"
+      },
+      "claimant": "PE:faraday",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.7,
+      "note": "定律以法拉第命名；严格数学表述通常归于后世，此处按'提出定律'测试"
+    }
+  ]
+}

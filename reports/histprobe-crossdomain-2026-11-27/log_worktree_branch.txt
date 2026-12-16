@@ -1,0 +1,8 @@
+﻿graphlint 0.2.0 · edge-signatures v1 · files=1
+== error（0）==
+
+== warning（0）==
+
+按文件：
+  ..\..\probe_em_branch.json: error 0 / warning 0
+汇总：error 0 / warning 0 · files 1 / nodes 2 / edges 0

@@ -23,3 +23,6 @@ corpus/*/source/**
 *.log
 .DS_Store
 Thumbs.db
+
+# 本地临时工作目录（A/B 对比用的仓库快照，不入库）
+_tmp_*/

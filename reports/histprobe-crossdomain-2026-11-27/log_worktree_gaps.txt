@@ -1,0 +1,55 @@
+﻿graphlint 0.2.0 · edge-signatures v1 · files=1
+== error（9）==
+  [NODE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: IN:hertz-spark-gap
+      位置: /nodes/0
+      说明: 节点 IN:hertz-spark-gap 的类型 `instrument` 未登记
+      实际: instrument
+      期望: 16 类节点之一
+  [NODE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: PH:electromagnetic-wave
+      位置: /nodes/1
+      说明: 节点 PH:electromagnetic-wave 的类型 `phenomenon` 未登记
+      实际: phenomenon
+      期望: 16 类节点之一
+  [NODE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: DS:hertz-1887-wavelength-data
+      位置: /nodes/2
+      说明: 节点 DS:hertz-1887-wavelength-data 的类型 `dataset` 未登记
+      实际: dataset
+      期望: 16 类节点之一
+  [EDGE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: E:PE:hertz>uses_instrument>IN:hertz-spark-gap
+      位置: /edges/0
+      说明: 边类型 `uses_instrument` 未登记
+      实际: uses_instrument
+      期望: edge-signatures.yaml 中 37 类之一
+  [EDGE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: E:EV:hertz-1887-spark>confirms>TY:maxwell-electromagnetic-theory
+      位置: /edges/1
+      说明: 边类型 `confirms` 未登记
+      实际: confirms
+      期望: edge-signatures.yaml 中 37 类之一
+  [EDGE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: E:TY:maxwell-electromagnetic-theory>predicts>PH:electromagnetic-wave
+      位置: /edges/2
+      说明: 边类型 `predicts` 未登记
+      实际: predicts
+      期望: edge-signatures.yaml 中 37 类之一
+  [ENDPOINT_TYPE] ..\..\probe_em_gaps.json :: E:DS:hertz-1887-wavelength-data>supports>PH:electromagnetic-wave
+      位置: /edges/3
+      说明: `supports` 的端点类型不满足签名：from 实际为 dataset（DS:hertz-1887-wavelength-data），期望 TW（见证） / TX（文本）
+      实际: dataset → phenomenon
+      期望: TW（见证） / TX（文本） → 任意对象
+      依据: 声明方向：证据→对象。从 FA/ST/TP 出发（失败与观点不提供证据）；指向 TP
+  [EDGE_TYPE_UNKNOWN] ..\..\probe_em_gaps.json :: E:EV:hertz-1887-spark>hosted_by>ORG:karlsruhe-polytechnic
+      位置: /edges/4
+      说明: 边类型 `hosted_by` 未登记
+      实际: hosted_by
+      期望: edge-signatures.yaml 中 37 类之一
+  [ENDPOINT_TYPE] ..\..\probe_em_gaps.json :: E:BR-X-ELECTROMAGNETISM>concerns>PH:electromagnetic-wave
+      位置: /edges/5
+      说明: `concerns` 的端点类型不满足签名：to 实际为 phenomenon（PH:electromagnetic-wave），期望 CO（概念） / TH（定理） / PR（问题） / TY（理论） / TX（文本）
+      实际: branch → phenomenon
+      期望: BR（分支） → CO（概念） / TH（定理） / PR（问题） / TY（理论） / TX（文本）
+      依据: 声明方向：索引。从 CO/TH 出发；指向 PE/EV/TP/TW/ST
+
+== warning（0）==
+
+按文件：
+  ..\..\probe_em_gaps.json: error 9 / warning 0
+汇总：error 9 / warning 0 · files 1 / nodes 4 / edges 6

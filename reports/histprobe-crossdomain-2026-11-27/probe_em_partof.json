@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.2",
+  "meta": {
+    "title": "跨领域探针 2 · part_of 静默吸收测试",
+    "scope": "只测一件事：把'赫兹实验证实麦克斯韦理论'写成 EV→part_of→TY，graphlint 是否报错或要求 note。",
+    "note": "对照核物理报告 5.3：EV→CO 会强制 note，EV→TH/TY 不强制；若零报错，说明语义失真被静默放过。"
+  },
+  "nodes": [
+    {
+      "id": "PE:hertz",
+      "type": "person",
+      "schema_version": "0.2",
+      "labels": { "zh": "赫兹", "en": "Heinrich Rudolf Hertz" },
+      "status": "historical",
+      "summary": "1887 年用火花隙实验产生并接收电磁波。",
+      "name_variants": ["赫兹", "Hertz"],
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    },
+    {
+      "id": "EV:hertz-1887-spark",
+      "type": "event",
+      "schema_version": "0.2",
+      "labels": { "zh": "赫兹电磁波实验（1887）", "en": "Hertz's 1887 experiment" },
+      "status": "historical",
+      "summary": "火花隙发射与接收电磁波。",
+      "date": { "from": 1887, "to": 1887, "precision": "year" },
+      "place": "Karlsruhe",
+      "actors": ["PE:hertz"],
+      "description": "火花隙发射与接收，驻波测波长。",
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    },
+    {
+      "id": "TY:maxwell-electromagnetic-theory",
+      "type": "theory",
+      "schema_version": "0.2",
+      "labels": { "zh": "麦克斯韦电磁理论", "en": "Maxwell's electromagnetic theory" },
+      "status": "active",
+      "summary": "以场方程统一电、磁、光。",
+      "assumptions": ["场是基本实体", "位移电流假设"],
+      "core_concepts": ["CO:displacement-current"],
+      "claims": [],
+      "provenance": { "created_by": "cross-domain-probe-em", "created_at": "2026-11-27", "sources_checked": "none", "schema_version": "0.2" }
+    }
+  ],
+  "edges": [
+    {
+      "id": "E:PE:hertz>participates_in>EV:hertz-1887-spark",
+      "from": "PE:hertz",
+      "to": "EV:hertz-1887-spark",
+      "type": "participates_in",
+      "directed": true,
+      "time": { "from": 1887, "to": 1887, "precision": "year" },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.8,
+      "note": "角色=实验者"
+    },
+    {
+      "id": "E:EV:hertz-1887-spark>part_of>TY:maxwell-electromagnetic-theory",
+      "from": "EV:hertz-1887-spark",
+      "to": "TY:maxwell-electromagnetic-theory",
+      "type": "part_of",
+      "directed": true,
+      "time": { "from": 1887, "to": 1887, "precision": "year" },
+      "claimant": "PE:hertz",
+      "grade": "F",
+      "attestation": "textbook_simplification",
+      "confidence": 0.6,
+      "note": ""
+    }
+  ]
+}
