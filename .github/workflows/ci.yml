@@ -1,8 +1,6 @@
 name: ci
 
-# NOTE: this workflow has never been executed (the project has no remote and
-# this machine has no network). Treat it as untested until the first push.
-# Local equivalents, which *have* been run:
+# Local equivalents of the checks below:
 #     python tools/scripts/selfcheck.py
 #     cd tools && python -m graphlint check-all
 #     cd tools && python -m graphlint generate --check
