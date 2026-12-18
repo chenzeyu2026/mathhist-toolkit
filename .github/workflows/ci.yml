@@ -11,7 +11,10 @@ env:
   PYTHONUTF8: "1"
 
 on:
+  # Only main is checked on push. Feature branches are covered by pull_request,
+  # so a commit is never run twice (which doubled the demand for hosted runners).
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -24,6 +27,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.11", "3.12", "3.13"]
+        # macOS runners are scarce on the free plan, so keep a single macOS job
+        # here. All three versions still run on ubuntu and windows.
+        exclude:
+          - os: macos-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.13"
     steps:
       - uses: actions/checkout@v4
 
